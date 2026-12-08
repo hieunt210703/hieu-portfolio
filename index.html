@@ -39,8 +39,13 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .top{padding:10px max(5vw,16px)}.top .wrap{display:flex;align-items:center;gap:20px}
 .brand{font-weight:800;text-decoration:none;white-space:nowrap}
 .nav{display:flex;gap:4px;overflow-x:auto;flex:1;justify-content:center;scrollbar-width:none}.nav a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;color:var(--mut);border-radius:6px}.nav a:hover{color:var(--ink)}
-.tools{display:flex;gap:6px;flex:none}
-.tg{min-width:44px;min-height:40px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;font-family:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;padding:0 10px}
+.tools{display:flex;align-items:center;gap:10px;flex:none}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--alt)}
+.seg button{min-width:44px;height:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--mut);font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.ico{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .15s,transform .2s}
+.ico:hover{border-color:var(--ink)}.ico:active{transform:scale(.94)}.ico svg{width:20px;height:20px}
+.ico .sun{display:none}.ico[data-dark=true] .sun{display:block}.ico[data-dark=true] .moon{display:none}
 @media(max-width:820px){.nav{display:none}}
 </style>
 <header class="top"><div class="wrap">
@@ -49,8 +54,8 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
     <a href="#about" data-i="nAbout">About</a><a href="#skills" data-i="nSkills">Skills</a><a href="#experience" data-i="nExp">Experience</a><a href="#case" data-i="nCase">Case study</a><a href="#samples" data-i="nSamples">Test samples</a><a href="#education" data-i="nEdu">Education</a><a href="#contact" data-i="nContact">Contact</a>
   </nav>
   <div class="tools">
-    <button class="tg" id="langBtn" type="button" aria-label="Switch language">VI</button>
-    <button class="tg" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark</button>
+    <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="vi" aria-pressed="false">VI</button></div>
+    <button class="ico" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   </div>
 </div></header>
 
@@ -278,7 +283,7 @@ hSamples:"Test samples",sampleNote:"Illustrative samples written for this portfo
 hEdu:"Education",e1d:"09/2025 – Present",e1:"Bachelor of Information Technology",e2:"Software Development",
 hContact:"Contact",ctIntro:"Hiring for a QA/QC role or want to talk about a project? Send a message or reach me directly.",copy:"Copy",copied:"Copied",lName:"Your name",lEmail:"Your email",lMsg:"Message",send:"Prepare email",foot:"QA/QC Tester · Ho Chi Minh City",
 cvSoon:"The PDF link is being updated. Email me and I'll send the CV right away.",err:"Please fill in your name, a valid email and a message.",
-sentH:"Your email is ready",sentP:"Open it in your email app to send. If nothing opens, copy the message and send it to ",openMail:"Open email app",copyMsg:"Copy message",subj:"Portfolio contact from ",dark:"Dark",light:"Light"},
+sentH:"Your email is ready",sentP:"Open it in your email app to send. If nothing opens, copy the message and send it to ",openMail:"Open email app",copyMsg:"Copy message",subj:"Portfolio contact from ",dark:"Switch to dark mode",light:"Switch to light mode"},
 vi:{nCase:"Case study",hCase:"Case study",caseNote:"Dự án khách hàng — đã ẩn tên sản phẩm và thông tin nội bộ.",csTitle:"Khi bản dịch tràn ra khỏi ô thoại",csIntro:"Một ứng dụng dịch bằng OCR đã phát hành cho phép người dùng dịch trực tiếp trang truyện tranh. Khi test khám phá, mình chủ động tìm những trang có các ô thoại nằm sát nhau và phát hiện bản dịch thường bị gộp, đặt sai vị trí hoặc tràn đè lên hình vẽ.",dgNote:"Hình vẽ lại giản lược — không dùng ảnh chụp gốc.",dgB:"Trang gốc",dgA:"Sau khi dịch",nAbout:"Giới thiệu",nSkills:"Kỹ năng",nExp:"Kinh nghiệm",nSamples:"Tài liệu test mẫu",nEdu:"Học vấn",nContact:"Liên hệ",
 role:"QA/QC Tester · Đảm bảo chất lượng",lede:"QA/QC Tester với một năm kinh nghiệm thực tế kiểm thử Web, Mobile và API.",cv:"Tải CV",hire:"Liên hệ",fLoc:"Địa chỉ",fPhone:"Điện thoại",open:"Đang tìm vị trí QA/QC",
 hAbout:"Giới thiệu",summary:"QA/QC Tester với một năm kinh nghiệm thực tế kiểm thử Web, Mobile và API. Thành thạo phân tích yêu cầu, thiết kế test case và checklist, kiểm thử khám phá và quản lý lỗi. Có kinh nghiệm kiểm tra các luồng nghiệp vụ end-to-end và kết quả do AI tạo ra. Sử dụng quy trình có AI hỗ trợ để phân tích kiểm thử và rà soát đầu ra, đồng thời đang phát triển kỹ năng kiểm thử tự động.",
@@ -287,7 +292,7 @@ hSamples:"Tài liệu test mẫu",sampleNote:"Mẫu minh hoạ viết cho portfo
 hEdu:"Học vấn",e1d:"09/2025 – Hiện tại",e1:"Cử nhân Công nghệ Thông tin",e2:"Phát triển phần mềm",
 hContact:"Liên hệ",ctIntro:"Bạn đang tuyển QA/QC hoặc muốn trao đổi về dự án? Hãy gửi lời nhắn hoặc liên hệ trực tiếp.",copy:"Sao chép",copied:"Đã chép",lName:"Họ tên",lEmail:"Email của bạn",lMsg:"Lời nhắn",send:"Soạn email",foot:"QA/QC Tester · TP. Hồ Chí Minh",
 cvSoon:"Link PDF đang được cập nhật. Hãy email cho mình, mình sẽ gửi CV ngay.",err:"Vui lòng nhập họ tên, email hợp lệ và lời nhắn.",
-sentH:"Email đã được soạn sẵn",sentP:"Mở bằng ứng dụng email để gửi. Nếu không mở được, hãy sao chép lời nhắn và gửi tới ",openMail:"Mở ứng dụng email",copyMsg:"Sao chép lời nhắn",subj:"Liên hệ từ portfolio – ",dark:"Tối",light:"Sáng"}};
+sentH:"Email đã được soạn sẵn",sentP:"Mở bằng ứng dụng email để gửi. Nếu không mở được, hãy sao chép lời nhắn và gửi tới ",openMail:"Mở ứng dụng email",copyMsg:"Sao chép lời nhắn",subj:"Liên hệ từ portfolio – ",dark:"Chuyển sang giao diện tối",light:"Chuyển sang giao diện sáng"}};
 
 const CORE={en:["Requirement Analysis","Test Planning & Test Design","Test Case & Checklist Design","Manual / Black-box Testing","Functional / Regression Testing","Smoke / Sanity Testing","Risk-based / Exploratory Testing","Web & Mobile UI Testing","API & Non-UI Testing","End-to-End Flow Testing","Defect Tracking & Retesting","AI-assisted Test Review"],
 vi:["Phân tích yêu cầu","Lập kế hoạch & thiết kế kiểm thử","Thiết kế test case & checklist","Kiểm thử thủ công / hộp đen","Kiểm thử chức năng / hồi quy","Smoke / Sanity test","Kiểm thử theo rủi ro / khám phá","Kiểm thử UI Web & Mobile","Kiểm thử API & non-UI","Kiểm thử luồng end-to-end","Theo dõi lỗi & retest","Rà soát kiểm thử có AI hỗ trợ"]};
@@ -360,14 +365,14 @@ function render(){
   $("coreList").innerHTML=CORE[lang].map(s=>`<li>${esc(s)}</li>`).join("");
   $("techList").innerHTML=TECH[lang].map(([k,v])=>`<div class="grp"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
   $("projList").innerHTML=PROJ[lang].map(([n,d,b])=>`<article class="pj"><h3>${esc(n)}</h3><p>${esc(d)}</p><h4>${esc(t.contrib)}</h4><ul>${b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
-  $("langBtn").textContent=lang==="en"?"VI":"EN";
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
   syncTheme();renderDoc();renderCase();
 }
 function isDark(){const m=root.dataset.mode||root.dataset.theme;return m?m==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
-function syncTheme(){$("themeBtn").textContent=isDark()?T[lang].light:T[lang].dark}
+function syncTheme(){const b=$("themeBtn"),d=isDark(),l=d?T[lang].light:T[lang].dark;b.dataset.dark=d;b.setAttribute("aria-label",l);b.title=l}
 const saved=store.get("pf-theme");if(saved==="dark"||saved==="light")root.dataset.mode=saved;
 
-$("langBtn").addEventListener("click",()=>{lang=lang==="en"?"vi":"en";store.set("pf-lang",lang);render()});
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{if(lang===b.dataset.lang)return;lang=b.dataset.lang;store.set("pf-lang",lang);render()}));
 $("themeBtn").addEventListener("click",()=>{const n=isDark()?"light":"dark";root.dataset.mode=n;store.set("pf-theme",n);syncTheme()});
 const mq=matchMedia("(prefers-color-scheme: dark)");mq.addEventListener&&mq.addEventListener("change",syncTheme);
 new MutationObserver(syncTheme).observe(root,{attributes:true,attributeFilter:["data-theme","data-mode"]});
