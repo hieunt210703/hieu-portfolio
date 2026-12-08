@@ -46,7 +46,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 <header class="top"><div class="wrap">
   <a class="brand" href="#top">Nguyen Trung Hieu</a>
   <nav class="nav" aria-label="Sections">
-    <a href="#about" data-i="nAbout">About</a><a href="#skills" data-i="nSkills">Skills</a><a href="#experience" data-i="nExp">Experience</a><a href="#samples" data-i="nSamples">Test samples</a><a href="#education" data-i="nEdu">Education</a><a href="#contact" data-i="nContact">Contact</a>
+    <a href="#about" data-i="nAbout">About</a><a href="#skills" data-i="nSkills">Skills</a><a href="#experience" data-i="nExp">Experience</a><a href="#case" data-i="nCase">Case study</a><a href="#samples" data-i="nSamples">Test samples</a><a href="#education" data-i="nEdu">Education</a><a href="#contact" data-i="nContact">Contact</a>
   </nav>
   <div class="tools">
     <button class="tg" id="langBtn" type="button" aria-label="Switch language">VI</button>
@@ -135,6 +135,69 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 </div></section>
 
 <style>
+.cs-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cs-lede{font-size:clamp(20px,2vw,24px);font-weight:700;line-height:1.3;margin-bottom:14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.meta span{border:1px solid var(--line);border-radius:4px;padding:3px 9px;font-size:13px;white-space:nowrap}
+.diag{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.diag svg{width:100%;height:auto;display:block}
+.legend{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;font-size:14px}
+.legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;margin-right:6px}
+.cs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.cs-card{border-top:2px solid var(--ink);padding-top:14px}.cs-card h3{font-size:17px;margin-bottom:8px}.cs-card ul{margin:0;padding-left:18px;font-size:15px}.cs-card li{margin:5px 0}.cs-card p{font-size:15px}
+@media(max-width:900px){.cs-top{grid-template-columns:1fr}.cs-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.cs-grid,.legend{grid-template-columns:1fr}}
+</style>
+<section class="band" id="case"><div class="wrap">
+  <div class="sec-h"><h2 data-i="hCase">Case study</h2><span class="note" data-i="caseNote">Client project — product name and internal details withheld.</span></div>
+  <div class="cs-top">
+    <div>
+      <p class="cs-lede" data-i="csTitle">When translated text escapes the speech bubble</p>
+      <p data-i="csIntro">A released OCR translation app lets users translate comic pages in place. During exploratory testing I went looking for pages where speech bubbles sit close together, and found that the translated text was often merged, misplaced or spilling over the artwork.</p>
+      <div class="meta" id="csMeta"></div>
+    </div>
+    <figure class="diag" style="margin:0">
+      <svg viewBox="0 0 640 300" role="img" aria-labelledby="dgT"><title id="dgT">Diagram of a comic panel before and after translation</title>
+        <g fill="none" stroke="var(--ink)" stroke-width="2">
+          <rect x="10" y="30" width="300" height="260" rx="4"/><rect x="330" y="30" width="300" height="260" rx="4"/>
+        </g>
+        <text x="10" y="20" font-size="13" font-weight="600" fill="var(--mut)" id="dgB">Source page</text>
+        <text x="330" y="20" font-size="13" font-weight="600" fill="var(--mut)" id="dgA">After translation</text>
+        <g id="art">
+          <circle cx="170" cy="190" r="34" fill="var(--alt)" stroke="var(--line)" stroke-width="2"/>
+          <path d="M110 290 Q170 210 230 290Z" fill="var(--alt)" stroke="var(--line)" stroke-width="2"/>
+        </g>
+        <use href="#art" x="320"/>
+        <g fill="var(--panel)" stroke="var(--ink)" stroke-width="2">
+          <ellipse cx="80" cy="85" rx="52" ry="36"/><ellipse cx="185" cy="80" rx="48" ry="34"/>
+          <rect x="30" y="200" width="70" height="70"/><rect x="262" y="130" width="22" height="110" rx="11"/>
+        </g>
+        <g stroke="var(--mut)" stroke-width="3" stroke-linecap="round">
+          <path d="M55 75h50M50 87h60M58 99h44M160 70h50M155 82h60M165 94h40M42 222h46M42 236h46M42 250h34M273 145v80"/>
+        </g>
+        <g fill="var(--panel)" stroke="var(--ink)" stroke-width="2">
+          <ellipse cx="400" cy="85" rx="52" ry="36"/><ellipse cx="505" cy="80" rx="48" ry="34"/>
+          <rect x="350" y="200" width="70" height="70"/><rect x="582" y="130" width="22" height="110" rx="11"/>
+        </g>
+        <g stroke="var(--line)" stroke-width="3" stroke-linecap="round"><path d="M372 218h46M372 232h46"/></g>
+        <rect x="372" y="62" width="190" height="104" fill="var(--panel)" fill-opacity=".92" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4"/>
+        <g stroke="var(--ink)" stroke-width="3" stroke-linecap="round">
+          <path d="M384 80h160M384 94h166M384 108h150M384 122h162M384 136h120M384 150h140"/>
+          <path d="M360 246h40M360 258h30M593 145v80"/>
+        </g>
+        <g font-size="12" font-weight="700" fill="#fff">
+          <circle cx="566" cy="62" r="11" fill="var(--acc)"/><text x="566" y="66" text-anchor="middle">1</text>
+          <circle cx="520" cy="168" r="11" fill="var(--acc)"/><text x="520" y="172" text-anchor="middle">2</text>
+          <circle cx="428" cy="212" r="11" fill="var(--acc)"/><text x="428" y="216" text-anchor="middle">3</text>
+          <circle cx="616" cy="128" r="11" fill="var(--acc)"/><text x="616" y="132" text-anchor="middle">4</text>
+        </g>
+      </svg>
+      <ul class="legend" id="csLegend"></ul>
+      <figcaption class="note" style="margin-top:8px" data-i="dgNote">Simplified redraw — original screenshots are not shown.</figcaption>
+    </figure>
+  </div>
+  <div class="cs-grid" id="csGrid"></div>
+</div></section>
+
+<style>
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
 .tabs button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;font-family:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -147,7 +210,7 @@ td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}td:first-
 .chk{list-style:none;padding:0;margin:0}.chk li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.chk b{flex:none;width:4.2em;font-size:13px}
 @media(max-width:600px){.bug{grid-template-columns:1fr}.bug dt{border:0;padding-bottom:0}}
 </style>
-<section class="band" id="samples"><div class="wrap">
+<section class="band alt" id="samples"><div class="wrap">
   <div class="sec-h"><h2 data-i="hSamples">Test samples</h2><span class="note" data-i="sampleNote">Illustrative samples written for this portfolio — not taken from client projects.</span></div>
   <div class="tabs" role="tablist">
     <button role="tab" id="t-tc" aria-selected="true" data-tab="tc" data-i="tTc">Test cases</button>
@@ -162,7 +225,7 @@ td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}td:first-
 .ed{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 22px}.ed .d{font-size:14px;color:var(--mut);white-space:nowrap}.ed p{margin-top:4px}
 @media(max-width:600px){.edu{grid-template-columns:1fr}}
 </style>
-<section class="band alt" id="education"><div class="wrap">
+<section class="band" id="education"><div class="wrap">
   <div class="sec-h"><h2 data-i="hEdu">Education</h2></div>
   <div class="edu">
     <div class="ed"><span class="d" data-i="e1d">09/2025 – Present</span><h3 style="margin-top:6px">University of Information Technology (UIT)</h3><p class="mut" data-i="e1">Bachelor of Information Technology</p></div>
@@ -179,7 +242,7 @@ input,textarea{font-family:inherit;font-size:16px;line-height:1.5;padding:12px 1
 #sent{border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:16px;background:var(--panel)}
 @media(max-width:760px){.ct .wrap{grid-template-columns:1fr}}
 </style>
-<section class="band ct" id="contact"><div class="wrap">
+<section class="band alt ct" id="contact"><div class="wrap">
   <div>
     <div class="sec-h"><h2 data-i="hContact">Contact</h2></div>
     <p data-i="ctIntro">Hiring for a QA/QC role or want to talk about a project? Send a message or reach me directly.</p>
@@ -207,7 +270,7 @@ input,textarea{font-family:inherit;font-size:16px;line-height:1.5;padding:12px 1
 {
 const EMAIL = "leo.nguyen.work03@gmail.com";
 const T = {
-en:{nAbout:"About",nSkills:"Skills",nExp:"Experience",nSamples:"Test samples",nEdu:"Education",nContact:"Contact",
+en:{nCase:"Case study",hCase:"Case study",caseNote:"Client project — product name and internal details withheld.",csTitle:"When translated text escapes the speech bubble",csIntro:"A released OCR translation app lets users translate comic pages in place. During exploratory testing I went looking for pages where speech bubbles sit close together, and found that the translated text was often merged, misplaced or spilling over the artwork.",dgNote:"Simplified redraw — original screenshots are not shown.",dgB:"Source page",dgA:"After translation",nAbout:"About",nSkills:"Skills",nExp:"Experience",nSamples:"Test samples",nEdu:"Education",nContact:"Contact",
 role:"QA/QC Tester · Quality Assurance",lede:"QA/QC Tester with one year of hands-on experience in Web, Mobile, and API testing.",cv:"Download CV",hire:"Contact me",fLoc:"Location",fPhone:"Phone",open:"Open to QA/QC roles",
 hAbout:"About",summary:"QA/QC Tester with one year of hands-on experience in Web, Mobile, and API testing. Skilled in requirement analysis, test-case and checklist design, exploratory testing, and defect management. Experienced in validating end-to-end business workflows and AI-generated results. Use AI-assisted workflows for test analysis and output review while developing automation-testing skills.",
 k1:"hands-on QA/QC",k2:"products tested",k3:"testing scope",k4:"GPA, FPT Polytechnic",hSkills:"Skills",core:"Core skills",tech:"Tools & technical",hExp:"Experience",contrib:"Relevant QA contributions",
@@ -216,7 +279,7 @@ hEdu:"Education",e1d:"09/2025 – Present",e1:"Bachelor of Information Technolog
 hContact:"Contact",ctIntro:"Hiring for a QA/QC role or want to talk about a project? Send a message or reach me directly.",copy:"Copy",copied:"Copied",lName:"Your name",lEmail:"Your email",lMsg:"Message",send:"Prepare email",foot:"QA/QC Tester · Ho Chi Minh City",
 cvSoon:"The PDF link is being updated. Email me and I'll send the CV right away.",err:"Please fill in your name, a valid email and a message.",
 sentH:"Your email is ready",sentP:"Open it in your email app to send. If nothing opens, copy the message and send it to ",openMail:"Open email app",copyMsg:"Copy message",subj:"Portfolio contact from ",dark:"Dark",light:"Light"},
-vi:{nAbout:"Giới thiệu",nSkills:"Kỹ năng",nExp:"Kinh nghiệm",nSamples:"Tài liệu test mẫu",nEdu:"Học vấn",nContact:"Liên hệ",
+vi:{nCase:"Case study",hCase:"Case study",caseNote:"Dự án khách hàng — đã ẩn tên sản phẩm và thông tin nội bộ.",csTitle:"Khi bản dịch tràn ra khỏi ô thoại",csIntro:"Một ứng dụng dịch bằng OCR đã phát hành cho phép người dùng dịch trực tiếp trang truyện tranh. Khi test khám phá, mình chủ động tìm những trang có các ô thoại nằm sát nhau và phát hiện bản dịch thường bị gộp, đặt sai vị trí hoặc tràn đè lên hình vẽ.",dgNote:"Hình vẽ lại giản lược — không dùng ảnh chụp gốc.",dgB:"Trang gốc",dgA:"Sau khi dịch",nAbout:"Giới thiệu",nSkills:"Kỹ năng",nExp:"Kinh nghiệm",nSamples:"Tài liệu test mẫu",nEdu:"Học vấn",nContact:"Liên hệ",
 role:"QA/QC Tester · Đảm bảo chất lượng",lede:"QA/QC Tester với một năm kinh nghiệm thực tế kiểm thử Web, Mobile và API.",cv:"Tải CV",hire:"Liên hệ",fLoc:"Địa chỉ",fPhone:"Điện thoại",open:"Đang tìm vị trí QA/QC",
 hAbout:"Giới thiệu",summary:"QA/QC Tester với một năm kinh nghiệm thực tế kiểm thử Web, Mobile và API. Thành thạo phân tích yêu cầu, thiết kế test case và checklist, kiểm thử khám phá và quản lý lỗi. Có kinh nghiệm kiểm tra các luồng nghiệp vụ end-to-end và kết quả do AI tạo ra. Sử dụng quy trình có AI hỗ trợ để phân tích kiểm thử và rà soát đầu ra, đồng thời đang phát triển kỹ năng kiểm thử tự động.",
 k1:"kinh nghiệm QA/QC thực tế",k2:"sản phẩm đã kiểm thử",k3:"phạm vi kiểm thử",k4:"GPA, Cao đẳng FPT Polytechnic",hSkills:"Kỹ năng",core:"Kỹ năng chính",tech:"Công cụ & kỹ thuật",hExp:"Kinh nghiệm",contrib:"Đóng góp QA",
@@ -270,6 +333,27 @@ function renderDoc(){
   $("docBox").innerHTML=h;
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab?"true":"false"));
 }
+const CASE={en:{meta:["Exploratory testing","iPhone 12 Pro Max","Web in-app reader","Severity: Major · Priority: High","Status: confirmed, fix in progress"],
+legend:["Separate bubbles merged into one block","Translation overflows onto the artwork","Original text still visible behind","Vertical text and sound effects left untranslated"],
+cards:[["How I found it",["Picked comics with tightly packed speech bubbles on purpose, the layout most likely to break text detection.","Spotted translations that no longer matched their bubbles, then kept scrolling through similar pages."]],
+["Narrowing it down",["Reproduced on most attempts, not a one-off.","Switched language pairs: the issue is not limited to English → Vietnamese.","Triggered translation through a different entry point (shortcut) to rule out a single UI path."]],
+["What breaks",["Four layouts fail: bubbles close together, slanted or round bubbles, vertical text, and text outside bubbles (sound effects).","Also seen: original text showing through, a title logo read as text and translated, repeated words in the output."]],
+["Why it matters",["Reading the page is the core of the feature; overlapping text makes panels unreadable.","Users had already reported it, so I rated it Major severity and High priority."]],
+["Hand-off to development",["Bug report with steps, expected vs actual result, video and screenshots.","Pointed at likely areas: text-block segmentation, bounding boxes, mapping source to translated blocks, line wrapping when rendering.","Added a retest checklist so “fixed” has a clear definition."]],
+["Outcome and lessons",["Confirmed by the developer; the fix depends on another component and is in progress.","Building a set of “hard pages” with similar text density to re-run on every release."]]]},
+vi:{meta:["Test khám phá","iPhone 12 Pro Max","Trình đọc Web In-App","Mức độ: Major · Ưu tiên: High","Trạng thái: đã xác nhận, đang sửa"],
+legend:["Các ô thoại riêng bị gộp thành một block","Bản dịch tràn đè lên hình vẽ","Chữ gốc vẫn lộ ra phía sau","Chữ dọc và hiệu ứng âm thanh không được dịch"],
+cards:[["Cách phát hiện",["Chủ động chọn truyện có các ô thoại nằm sát nhau, kiểu bố cục dễ làm hỏng việc nhận diện chữ nhất.","Thấy bản dịch không còn khớp với ô thoại, tiếp tục cuộn qua các trang tương tự để kiểm tra."]],
+["Thu hẹp phạm vi",["Tái hiện được ở phần lớn các lần thử, không phải lỗi ngẫu nhiên.","Đổi cặp ngôn ngữ: lỗi không chỉ xảy ra khi dịch Anh → Việt.","Kích hoạt dịch bằng cách khác (shortcut) để loại trừ lỗi chỉ ở một luồng giao diện."]],
+["Lỗi xảy ra ở đâu",["Bốn kiểu bố cục bị lỗi: ô thoại sát nhau, ô thoại nghiêng hoặc tròn, chữ dọc, chữ nằm ngoài ô thoại (hiệu ứng âm thanh).","Ngoài ra: chữ gốc lộ ra sau bản dịch, logo tiêu đề bị nhận thành chữ và bị dịch, từ bị lặp trong bản dịch."]],
+["Vì sao quan trọng",["Đọc truyện là cốt lõi của tính năng; chữ chồng lên nhau khiến khung truyện không đọc được.","Người dùng đã phản hồi về lỗi này, nên mình xếp mức độ Major và ưu tiên High."]],
+["Bàn giao cho dev",["Bug report có các bước tái hiện, kết quả mong đợi và thực tế, video và ảnh chụp.","Chỉ ra các chỗ nên kiểm tra: tách Text Block, bounding box, ghép block gốc với block sau dịch, xuống dòng khi render.","Kèm checklist retest để thống nhất thế nào là đã sửa xong."]],
+["Kết quả và bài học",["Dev đã xác nhận; bản sửa phụ thuộc vào thành phần khác và đang được thực hiện.","Xây dựng bộ “trang khó” có mật độ chữ tương tự để chạy lại ở mỗi lần phát hành."]]]}};
+function renderCase(){const c=CASE[lang];
+  $("csMeta").innerHTML=c.meta.map(x=>`<span>${esc(x)}</span>`).join("");
+  $("csLegend").innerHTML=c.legend.map((x,i)=>`<li><b>${i+1}</b>${esc(x)}</li>`).join("");
+  $("csGrid").innerHTML=c.cards.map(([h,l])=>`<div class="cs-card"><h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+  $("dgB").textContent=T[lang].dgB;$("dgA").textContent=T[lang].dgA;}
 function render(){
   const t=T[lang];root.lang=lang;
   document.querySelectorAll("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(v!=null)el.textContent=v});
@@ -277,7 +361,7 @@ function render(){
   $("techList").innerHTML=TECH[lang].map(([k,v])=>`<div class="grp"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
   $("projList").innerHTML=PROJ[lang].map(([n,d,b])=>`<article class="pj"><h3>${esc(n)}</h3><p>${esc(d)}</p><h4>${esc(t.contrib)}</h4><ul>${b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
   $("langBtn").textContent=lang==="en"?"VI":"EN";
-  syncTheme();renderDoc();
+  syncTheme();renderDoc();renderCase();
 }
 function isDark(){const m=root.dataset.mode||root.dataset.theme;return m?m==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
 function syncTheme(){$("themeBtn").textContent=isDark()?T[lang].light:T[lang].dark}
