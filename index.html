@@ -75,10 +75,9 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
     <h1>Nguyen Trung Hieu</h1>
     <p class="lede" data-i="lede">QA/QC Tester with one year of hands-on experience in Web, Mobile, and API testing.</p>
     <div class="acts">
-      <button class="btn" id="cvBtn" type="button" data-i="cv">Download CV</button>
+      <a class="btn" id="cvBtn" href="https://hieu-portfolio-nu.vercel.app/NguyenTrungHieu%20-%20QA%20Tester.pdf" download="NguyenTrungHieu - QA Tester.pdf" target="_blank" rel="noopener" data-i="cv">Download CV</a>
       <a class="btn ghost" href="#contact" data-i="hire">Contact me</a>
     </div>
-    <p class="note" id="cvMsg" hidden></p>
     <dl class="facts">
       <div><dt data-i="fLoc">Location</dt><dd>Binh Chieu, HCM City</dd></div>
       <div><dt>Email</dt><dd>leo.nguyen.work03@gmail.com</dd></div>
@@ -206,7 +205,6 @@ input,textarea{font-family:inherit;font-size:16px;line-height:1.5;padding:12px 1
 
 <script>
 {
-const CV_URL = ""; // paste a public link to the PDF (e.g. Google Drive) here
 const EMAIL = "leo.nguyen.work03@gmail.com";
 const T = {
 en:{nAbout:"About",nSkills:"Skills",nExp:"Experience",nSamples:"Test samples",nEdu:"Education",nContact:"Contact",
@@ -280,7 +278,6 @@ function render(){
   $("projList").innerHTML=PROJ[lang].map(([n,d,b])=>`<article class="pj"><h3>${esc(n)}</h3><p>${esc(d)}</p><h4>${esc(t.contrib)}</h4><ul>${b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
   $("langBtn").textContent=lang==="en"?"VI":"EN";
   syncTheme();renderDoc();
-  if(!$("cvMsg").hidden)$("cvMsg").textContent=t.cvSoon;
 }
 function isDark(){const m=root.dataset.mode||root.dataset.theme;return m?m==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
 function syncTheme(){$("themeBtn").textContent=isDark()?T[lang].light:T[lang].dark}
@@ -292,7 +289,6 @@ const mq=matchMedia("(prefers-color-scheme: dark)");mq.addEventListener&&mq.addE
 new MutationObserver(syncTheme).observe(root,{attributes:true,attributeFilter:["data-theme","data-mode"]});
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;renderDoc()}));
 document.querySelector(".tabs").addEventListener("keydown",e=>{const o=["tc","bug","chk"];let i=o.indexOf(tab);if(e.key==="ArrowRight")i=(i+1)%3;else if(e.key==="ArrowLeft")i=(i+2)%3;else return;tab=o[i];renderDoc();$("t-"+tab).focus()});
-$("cvBtn").addEventListener("click",()=>{if(CV_URL){const a=document.createElement("a");a.href=CV_URL;a.target="_blank";a.rel="noopener";a.click()}else{const m=$("cvMsg");m.hidden=false;m.textContent=T[lang].cvSoon}});
 
 async function copy(text,btn){try{await navigator.clipboard.writeText(text);const o=btn.textContent;btn.textContent=T[lang].copied;setTimeout(()=>{btn.textContent=T[lang][btn.dataset.i]||o},1500)}catch(e){btn.textContent="✕"}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b)copy(b.dataset.copy,b)});
