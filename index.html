@@ -223,7 +223,9 @@ td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}td:first-
 @media(max-width:600px){.tc tbody tr{border-bottom:1px solid var(--line);padding-block:14px}.tc tbody tr:last-child{border-bottom:0}}
 .bug{display:grid;grid-template-columns:12em minmax(0,1fr);gap:0}.bug dt,.bug dd{padding:10px 0;border-bottom:1px solid var(--line);margin:0}.bug dt{color:var(--mut);font-size:14px}
 .bug ol,.bug ul{margin:0;padding-left:18px}.bug li{margin:3px 0}
-.chk{list-style:none;padding:0;margin:0}.chk li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.chk b{flex:none;width:4.2em;font-size:13px}
+.s-na{background:var(--line)}.stt.s-na{color:var(--ink)}
+.ck .ckg td{background:var(--alt);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);padding:8px 12px}@media(min-width:601px){.ck td:nth-child(2){width:55%}}
+@media(max-width:600px){.ck .ckg td{padding-inline-start:12px}.ck .ckg td::before{display:none}.ck td.mut:empty{display:none}}
 @media(max-width:600px){.bug{grid-template-columns:1fr}.bug dt{border:0;padding-bottom:0}}
 </style>
 <section class="band alt" id="samples"><div class="wrap">
@@ -352,8 +354,22 @@ vi:[["Mã","BUG-OCR-01"],["Tiêu đề","[Manga] Text Block sau khi dịch khôn
 ["Mong đợi",{ul:["Mỗi vùng văn bản trong ảnh gốc là một Text Block, được ghép đúng với bản dịch.","Không gộp các ô thoại độc lập thành một block.","Bản dịch nằm gọn trong ô thoại, kích thước và xuống dòng phù hợp.","Không che hình vẽ và bố cục gốc của truyện."]}],
 ["Đề xuất kiểm tra",{ul:["Logic nhận diện và phân tách Text Block","Bounding box của từng vùng văn bản","Ghép block gốc với block sau dịch","Tính kích thước, xuống dòng và render bản dịch","Các block nằm gần nhau hoặc có hình dạng bất thường"]}],
 ["Bằng chứng","Video quay màn hình và 6 ảnh chụp đính kèm trên hệ thống quản lý lỗi (không hiển thị ở đây)"]]};
-const CHK={en:["Valid QR checks the attendee in and shows their name","Scanning the same QR twice shows “already checked in”","Expired or cancelled ticket QR is rejected with a clear message","Check-out updates attendance time in the report","Scanner works offline and syncs when the connection returns","Low light and a cracked screen still scan within 2 seconds","Check-in counts match between the app, the web dashboard and the API"],
-vi:["QR hợp lệ check-in người tham dự và hiện đúng tên","Quét cùng một QR hai lần hiện “đã check-in”","QR của vé hết hạn hoặc đã huỷ bị từ chối kèm thông báo rõ ràng","Check-out cập nhật thời gian tham dự trong báo cáo","Máy quét hoạt động khi mất mạng và đồng bộ khi có mạng lại","Ánh sáng yếu, màn hình nứt vẫn quét được trong 2 giây","Số lượt check-in khớp giữa app, dashboard web và API"]};
+const CHK={en:{h:["ID","Check item","Result","Note"],
+meta:[["Checklist","Event check-in by QR"],["Feature","Attendee check-in / check-out"],["Environment","Android 14 app · Web dashboard · Staging"],["Prepared by","Nguyen Trung Hieu"],["Version","1.0"]],
+st:{pass:"Passed",fail:"Failed",blocked:"Blocked",na:"N/A"},total:"checks",
+groups:[["Core flow",[["Valid QR checks the attendee in and shows name and ticket type","pass",""],["Check-out records the leave time in the attendance report","pass",""],["Staff can check in manually by ticket code when a QR will not scan","pass",""]]],
+["Validation",[["Scanning the same QR twice shows “already checked in”","pass",""],["Expired or cancelled ticket is rejected with a clear reason","fail","Generic error shown instead of the reason"],["QR from another event is rejected","pass",""]]],
+["Offline and sync",[["Scanner keeps working offline and queues check-ins","pass",""],["Queued check-ins sync without duplicates when back online","blocked","Sync service down on staging"]]],
+["Device and usability",[["Scans within 2 seconds in low light or with a cracked screen","pass",""],["Camera permission denied shows how to enable it","pass",""],["Tablet scanner layout","na","Out of scope for this release"]]],
+["Data consistency",[["Check-in counts match across app, web dashboard and API","pass",""]]]]},
+vi:{h:["Mã","Hạng mục kiểm tra","Kết quả","Ghi chú"],
+meta:[["Checklist","Check-in sự kiện bằng QR"],["Tính năng","Check-in / check-out người tham dự"],["Môi trường","App Android 14 · Dashboard web · Staging"],["Người soạn","Nguyen Trung Hieu"],["Phiên bản","1.0"]],
+st:{pass:"Đạt",fail:"Không đạt",blocked:"Bị chặn",na:"Không áp dụng"},total:"hạng mục",
+groups:[["Luồng chính",[["QR hợp lệ check-in người tham dự, hiện tên và loại vé","pass",""],["Check-out ghi giờ ra vào báo cáo tham dự","pass",""],["Nhân viên check-in thủ công bằng mã vé khi không quét được QR","pass",""]]],
+["Kiểm tra hợp lệ",[["Quét cùng một QR hai lần hiện “đã check-in”","pass",""],["Vé hết hạn hoặc đã huỷ bị từ chối kèm lý do rõ ràng","fail","Hiện lỗi chung chung thay vì nêu lý do"],["QR của sự kiện khác bị từ chối","pass",""]]],
+["Ngoại tuyến và đồng bộ",[["Máy quét vẫn hoạt động khi mất mạng và xếp hàng các lượt check-in","pass",""],["Các lượt check-in chờ được đồng bộ không bị trùng khi có mạng lại","blocked","Dịch vụ đồng bộ trên staging đang lỗi"]]],
+["Thiết bị và trải nghiệm",[["Quét được trong 2 giây khi thiếu sáng hoặc màn hình nứt","pass",""],["Từ chối quyền camera thì hiện hướng dẫn bật lại","pass",""],["Giao diện máy quét trên tablet","na","Ngoài phạm vi bản phát hành này"]]],
+["Nhất quán dữ liệu",[["Số lượt check-in khớp giữa app, dashboard web và API","pass",""]]]]}};
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -368,7 +384,10 @@ function renderDoc(){
     <div class="ts-sum"><p><b>${c.length}</b> ${esc(d.total)}</p><div class="ts-bar">${ks.map(k=>`<i class="s-${k}" style="width:${n(k)/c.length*100}%"></i>`).join("")}</div><ul>${ks.map(k=>`<li><span class="dot s-${k}"></span>${esc(d.st[k])} <b>${n(k)}</b></li>`).join("")}</ul></div></div>
     <div class="scroll"><table class="stack tc"><thead><tr>${d.h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${c.map(([id,t,pre,st,data,exp,p,s])=>`<tr><td>${esc(id)}</td><td><b>${esc(t)}</b><small>${esc(d.pre)}: ${esc(pre)}</small></td><td><ol>${st.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></td><td>${esc(data)}</td><td>${esc(exp)}</td><td><span class="pri p-${p}">${esc(d.pri[p])}</span></td><td><span class="stt s-${s}">${esc(d.st[s])}</span></td></tr>`).join("")}</tbody></table></div>`}
   else if(tab==="bug"){h=`<dl class="bug">${BUG[L].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${Array.isArray(v)?`<ol>${v.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:v&&v.ul?`<ul>${v.ul.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:(k==="Title"||k==="Tiêu đề"||k==="ID"||k==="Mã"?`<b>${esc(v)}</b>`:esc(v))}</dd>`).join("")}</dl>`}
-  else{h=`<ul class="chk">${CHK[L].map((s,i)=>`<li><b>CK-${String(i+1).padStart(2,"0")}</b><span>${esc(s)}</span></li>`).join("")}</ul>`}
+  else{const d=CHK[L],all=d.groups.flatMap(g=>g[1]),ks=["pass","fail","blocked","na"],n=k=>all.filter(x=>x[1]===k).length;let c=0;
+    h=`<div class="ts-head"><dl class="ts-meta">${d.meta.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    <div class="ts-sum"><p><b>${all.length}</b> ${esc(d.total)}</p><div class="ts-bar">${ks.map(k=>`<i class="s-${k}" style="width:${n(k)/all.length*100}%"></i>`).join("")}</div><ul>${ks.map(k=>`<li><span class="dot s-${k}"></span>${esc(d.st[k])} <b>${n(k)}</b></li>`).join("")}</ul></div></div>
+    <div class="scroll"><table class="stack tc ck"><thead><tr>${d.h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${d.groups.map(([g,items])=>`<tr class="ckg"><td colspan="4">${esc(g)}</td></tr>`+items.map(([t,st,note])=>`<tr><td>CK-${String(++c).padStart(2,"0")}</td><td>${esc(t)}</td><td><span class="stt s-${st}">${esc(d.st[st])}</span></td><td class="mut">${esc(note)}</td></tr>`).join("")).join("")}</tbody></table></div>`}
   $("docBox").innerHTML=h;
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab?"true":"false"));
 }
