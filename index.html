@@ -210,7 +210,17 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .doc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(16px,2.5vw,28px)}
 table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:10px 12px;border-bottom:2px solid var(--ink)}
 td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700;white-space:nowrap}
-.pri{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;border:1px solid currentColor}.hi{color:var(--acc)}
+.pri{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;border:1px solid currentColor;white-space:nowrap}.hi,.p-h{color:var(--acc)}.p-m{color:var(--ink)}.p-l{color:var(--mut)}
+.ts-head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.ts-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin:0}.ts-meta dt{font-size:12px;color:var(--mut)}.ts-meta dd{margin:2px 0 0;font-size:14px;font-weight:600}
+.ts-sum p{margin:0 0 8px;font-size:14px;color:var(--mut)}.ts-sum p b{font-size:28px;color:var(--ink);margin-right:4px}
+.ts-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--alt)}.ts-bar i{display:block}
+.ts-sum ul{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.s-pass{background:#2e9d5b}.s-fail{background:var(--acc)}.s-blocked{background:#d4a017}
+.stt{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}.stt.s-blocked{color:#2b2100}
+.tc small{display:block;margin-top:4px;color:var(--mut);font-size:13px}.tc ol{margin:0;padding-left:18px}.tc li{margin:2px 0}.tc td{font-size:14px}
+@media(max-width:760px){.ts-head{grid-template-columns:1fr}.ts-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tc tbody tr{border-bottom:1px solid var(--line);padding-block:14px}.tc tbody tr:last-child{border-bottom:0}}
 .bug{display:grid;grid-template-columns:12em minmax(0,1fr);gap:0}.bug dt,.bug dd{padding:10px 0;border-bottom:1px solid var(--line);margin:0}.bug dt{color:var(--mut);font-size:14px}
 .bug ol,.bug ul{margin:0;padding-left:18px}.bug li{margin:3px 0}
 .chk{list-style:none;padding:0;margin:0}.chk li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.chk b{flex:none;width:4.2em;font-size:13px}
@@ -310,16 +320,26 @@ vi:[
 ["Nền tảng lập kế hoạch cá nhân bằng AI","Nền tảng dùng AI biến yêu cầu của người dùng thành mục tiêu, cột mốc và kế hoạch hành động.",["Phân tích yêu cầu và thiết kế case cho lập kế hoạch, nhắc nhở, tiến độ và đánh giá.","Kiểm tra quy tắc lập lịch, tối ưu kế hoạch, chuỗi ngày (streak) và luồng thông báo.","Rà soát đầu ra AI so với quy tắc mong đợi, phát hiện sai lệch ngày/trạng thái.","Đối chiếu dữ liệu API với kế hoạch hiển thị cho người dùng để tìm thông tin thiếu hoặc sai.","Dùng phân tích kiểm thử có AI hỗ trợ để tìm edge case, sau đó xác minh thủ công."]],
 ["Nền tảng quản lý sự kiện","Nền tảng quản lý sự kiện gồm đăng ký, check-in/out bằng QR, bình chọn và báo cáo.",["Xây dựng checklist và thực thi kiểm thử cho luồng đăng ký, QR và bình chọn.","Kiểm thử chức năng và tích hợp Web/API trên hành trình người tham dự.","Theo dõi lỗi trên Jira, xác minh bản sửa và hỗ trợ kiểm thử hồi quy.","Làm rõ tiêu chí chấp nhận và rủi ro phát hành chính với các nhóm liên quan."]]]};
 
-const TC={en:{h:["ID","Scenario","Steps","Expected result","Priority"],rows:[
-["TC-BK-01","Book an available slot","Log in → open a venue → pick a free slot → pay by card","Booking is confirmed, slot shows as taken, confirmation email is sent","High"],
-["TC-BK-02","Two users book the same slot","Users A and B open the same free slot → both submit payment within seconds","Only one booking succeeds; the other user sees “slot no longer available” and is not charged","High"],
-["TC-BK-03","Cancel inside the free-cancellation window","Open an upcoming booking → Cancel → confirm","Status becomes Cancelled, slot is released, refund amount matches the policy","Medium"],
-["TC-BK-04","Payment times out","Start checkout → leave the payment page idle past the timeout","Pending hold is released, no booking is created, user can retry","Medium"]]},
-vi:{h:["Mã","Kịch bản","Các bước","Kết quả mong đợi","Ưu tiên"],rows:[
-["TC-BK-01","Đặt một khung giờ còn trống","Đăng nhập → mở sân → chọn khung giờ trống → thanh toán bằng thẻ","Đặt sân thành công, khung giờ chuyển sang đã đặt, email xác nhận được gửi","Cao"],
-["TC-BK-02","Hai người đặt cùng một khung giờ","Người A và B mở cùng khung giờ trống → cùng thanh toán trong vài giây","Chỉ một lượt đặt thành công; người còn lại thấy “khung giờ không còn trống” và không bị trừ tiền","Cao"],
-["TC-BK-03","Huỷ trong thời gian được huỷ miễn phí","Mở lịch đặt sắp tới → Huỷ → xác nhận","Trạng thái chuyển Đã huỷ, khung giờ được mở lại, số tiền hoàn đúng chính sách","Trung bình"],
-["TC-BK-04","Thanh toán quá thời gian chờ","Bắt đầu thanh toán → để trang thanh toán quá thời gian chờ","Khung giờ tạm giữ được nhả, không tạo lượt đặt, người dùng có thể thử lại","Trung bình"]]}};
+const TC={en:{h:["ID","Test case","Steps","Test data","Expected result","Priority","Status"],
+meta:[["Test suite","Booking — reserve a time slot"],["Requirement","US-BK-03 · Book and pay for a venue slot"],["Test type","Functional · Negative · Concurrency"],["Environment","Web (Chrome 131) · Android 14 app · Staging"],["Prepared by","Nguyen Trung Hieu"],["Version","1.0"]],
+st:{pass:"Passed",fail:"Failed",blocked:"Blocked"},pri:{h:"High",m:"Medium",l:"Low"},pre:"Pre-condition",total:"test cases",
+cases:[
+["TC-BK-01","Book an available slot","Logged-in customer; venue has free slots today",["Open a venue","Pick a free slot","Pay by card"],"Card 4111 1111 1111 1111 (test)","Booking confirmed; slot shows as taken; confirmation email sent","h","pass"],
+["TC-BK-02","Two users book the same slot","Two logged-in accounts; one free slot",["A and B open the same slot","Both submit payment within 2 seconds"],"Accounts A and B","Only one booking succeeds; the other sees “slot no longer available” and is not charged","h","fail"],
+["TC-BK-03","Cancel inside the free-cancellation window","Upcoming booking more than 24 h away",["Open My bookings","Tap Cancel","Confirm"],"Booking made 2 days ahead","Status Cancelled; slot released; full refund shown","m","pass"],
+["TC-BK-04","Payment times out","Checkout started",["Start payment","Leave the payment page idle past the time-out"],"Time-out 10 min","Hold released; no booking created; user can retry","m","blocked"],
+["TC-BK-05","Slot in the past cannot be booked","Venue schedule open on today",["Open today’s schedule","Tap a slot that has already started"],"Current time 14:10, slot 14:00","Slot disabled; no checkout is possible","m","pass"],
+["TC-BK-06","Declined card","Checkout started",["Enter a declined test card","Submit payment"],"Card 4000 0000 0000 0002 (test)","Clear decline message; no booking; slot stays free","h","pass"]]},
+vi:{h:["Mã","Test case","Các bước","Dữ liệu test","Kết quả mong đợi","Ưu tiên","Trạng thái"],
+meta:[["Bộ test","Đặt sân — giữ một khung giờ"],["Yêu cầu","US-BK-03 · Đặt và thanh toán khung giờ"],["Loại kiểm thử","Chức năng · Negative · Đồng thời"],["Môi trường","Web (Chrome 131) · App Android 14 · Staging"],["Người soạn","Nguyen Trung Hieu"],["Phiên bản","1.0"]],
+st:{pass:"Đạt",fail:"Không đạt",blocked:"Bị chặn"},pri:{h:"Cao",m:"Trung bình",l:"Thấp"},pre:"Điều kiện",total:"test case",
+cases:[
+["TC-BK-01","Đặt một khung giờ còn trống","Khách đã đăng nhập; sân còn giờ trống hôm nay",["Mở trang sân","Chọn khung giờ trống","Thanh toán bằng thẻ"],"Thẻ 4111 1111 1111 1111 (test)","Đặt thành công; khung giờ chuyển sang đã đặt; email xác nhận được gửi","h","pass"],
+["TC-BK-02","Hai người đặt cùng khung giờ","Hai tài khoản đã đăng nhập; một khung giờ trống",["A và B mở cùng khung giờ","Cả hai gửi thanh toán trong 2 giây"],"Tài khoản A và B","Chỉ một lượt thành công; người còn lại thấy “khung giờ không còn trống” và không bị trừ tiền","h","fail"],
+["TC-BK-03","Huỷ trong thời gian huỷ miễn phí","Lịch đặt còn hơn 24 giờ",["Mở Lịch đặt của tôi","Bấm Huỷ","Xác nhận"],"Lịch đặt trước 2 ngày","Trạng thái Đã huỷ; khung giờ được mở lại; hiển thị hoàn tiền đầy đủ","m","pass"],
+["TC-BK-04","Thanh toán quá thời gian chờ","Đã bắt đầu thanh toán",["Bắt đầu thanh toán","Để trang thanh toán quá thời gian chờ"],"Thời gian chờ 10 phút","Nhả khung giờ tạm giữ; không tạo lượt đặt; người dùng thử lại được","m","blocked"],
+["TC-BK-05","Không đặt được khung giờ đã qua","Mở lịch sân hôm nay",["Mở lịch hôm nay","Bấm vào khung giờ đã bắt đầu"],"Giờ hiện tại 14:10, khung 14:00","Khung giờ bị vô hiệu; không vào được thanh toán","m","pass"],
+["TC-BK-06","Thẻ bị từ chối","Đã bắt đầu thanh toán",["Nhập thẻ test bị từ chối","Gửi thanh toán"],"Thẻ 4000 0000 0000 0002 (test)","Thông báo từ chối rõ ràng; không tạo lượt đặt; khung giờ vẫn trống","h","pass"]]}};
 const BUG={en:[["ID","BUG-OCR-01"],["Title","[Manga] Translated text blocks are not segmented and positioned correctly"],["Severity / Priority","Major / High"],["Environment","iPhone 12 Pro Max · Web in-app reader · released build"],["Frequency","Most attempts · several language pairs, not only English → Vietnamese"],
 ["Steps",["Open the app and go to the Web in-app reader.","Open a comic page with many speech bubbles and panels.","Translate the page (for example English → Vietnamese).","Scroll to areas where text blocks sit close together.","Check how the translated text is split and placed."]],
 ["Actual",{ul:["Text blocks are not split per text region of the source image.","Translations land in the wrong place and spill into neighbouring bubbles.","Some text overlaps the characters and other artwork.","The layout no longer matches the original bubbles; source text can still show behind."]}],
@@ -343,7 +363,10 @@ const $=id=>document.getElementById(id);
 
 function renderDoc(){
   const L=lang;let h="";
-  if(tab==="tc"){const d=TC[L];h=`<div class="scroll"><table class="stack"><thead><tr>${d.h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${d.rows.map(r=>`<tr>${r.map((c,i)=>`<td>${i===4?`<span class="pri ${i===4&&(c==="High"||c==="Cao")?"hi":""}">${esc(c)}</span>`:esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+  if(tab==="tc"){const d=TC[L],c=d.cases,n=k=>c.filter(x=>x[7]===k).length,ks=["pass","fail","blocked"];
+    h=`<div class="ts-head"><dl class="ts-meta">${d.meta.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    <div class="ts-sum"><p><b>${c.length}</b> ${esc(d.total)}</p><div class="ts-bar">${ks.map(k=>`<i class="s-${k}" style="width:${n(k)/c.length*100}%"></i>`).join("")}</div><ul>${ks.map(k=>`<li><span class="dot s-${k}"></span>${esc(d.st[k])} <b>${n(k)}</b></li>`).join("")}</ul></div></div>
+    <div class="scroll"><table class="stack tc"><thead><tr>${d.h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${c.map(([id,t,pre,st,data,exp,p,s])=>`<tr><td>${esc(id)}</td><td><b>${esc(t)}</b><small>${esc(d.pre)}: ${esc(pre)}</small></td><td><ol>${st.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></td><td>${esc(data)}</td><td>${esc(exp)}</td><td><span class="pri p-${p}">${esc(d.pri[p])}</span></td><td><span class="stt s-${s}">${esc(d.st[s])}</span></td></tr>`).join("")}</tbody></table></div>`}
   else if(tab==="bug"){h=`<dl class="bug">${BUG[L].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${Array.isArray(v)?`<ol>${v.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:v&&v.ul?`<ul>${v.ul.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:(k==="Title"||k==="Tiêu đề"||k==="ID"||k==="Mã"?`<b>${esc(v)}</b>`:esc(v))}</dd>`).join("")}</dl>`}
   else{h=`<ul class="chk">${CHK[L].map((s,i)=>`<li><b>CK-${String(i+1).padStart(2,"0")}</b><span>${esc(s)}</span></li>`).join("")}</ul>`}
   $("docBox").innerHTML=h;
