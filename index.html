@@ -101,7 +101,7 @@ body.menu-open{overflow:hidden}
 .cs-num{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
 .cs2{margin-top:clamp(48px,6vw,80px);padding-top:clamp(32px,4vw,48px);border-top:2px solid var(--ink)}
 .flow{width:100%;height:auto;display:block}
-.hunt-cta{margin-top:18px;font-size:15px;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.hunt-cta{margin-top:18px;font-size:15px;color:var(--mut);line-height:1.5}.hunt-cta .bugi{margin-right:6px}.hunt-cta .lk{padding:4px 0;margin-left:4px}
 .lk{border:0;background:none;padding:6px 0;font:inherit;font-weight:700;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .h-on{display:none}:root.hunt .h-on{display:inline}:root.hunt .h-off{display:none}
 :root.hunt [data-bug]{cursor:crosshair}
@@ -116,6 +116,10 @@ body.menu-open{overflow:hidden}
 .totop .ring{position:absolute;inset:-1px;width:52px;height:52px;transform:rotate(-90deg)}
 .totop .ring circle{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:var(--p,1)}.totop.full .ring circle{stroke-dasharray:none;stroke-dashoffset:0}
 @media(min-width:900px){.totop{right:24px;bottom:24px}}
+.hp-main{display:flex;gap:8px}.hp-main .btn{flex:1 1 0;justify-content:center;min-height:44px;padding:0 12px;font-size:14px;white-space:nowrap}
+.hp-main [hidden]{display:none!important}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}.btn.acc:hover{filter:brightness(1.08)}
+.btn.acc svg{transition:transform .2s}.btn.acc:hover svg{transform:translateX(3px)}
 .hp-mini{display:none}
 .hpanel.min{padding:6px;width:min(420px,calc(100% - 32px));border-radius:999px}
 .hpanel.min>*:not(.hp-mini){display:none!important}
@@ -472,7 +476,7 @@ textarea{min-height:150px;resize:vertical}
   <p class="note" id="hpHelp" data-i="huntHelp">Click anything on the page that looks wrong.</p>
   <ol class="hlist" id="hpList" hidden></ol>
   <div class="hcard" id="hpCard" hidden></div>
-  <div class="hp-acts"><button type="button" class="btn ghost" id="hpReveal" data-i="huntReveal">Reveal all</button><button type="button" class="btn" id="hpEnd" data-i="huntEnd">Fix the page</button></div>
+  <div class="hp-acts hp-main"><button type="button" class="btn ghost" id="hpReveal" data-i="huntReveal">Reveal all</button><button type="button" class="btn" id="hpEnd" data-i="huntEnd">Fix the page</button><a class="btn acc" href="#contact" id="hpHire" hidden><span data-i="huntHire">Let’s talk</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
 <footer class="band" style="padding-block:28px;border-top:1px solid var(--line)"><div class="wrap note" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span data-bug="5">© <span class="h-off">2026</span><span class="h-on">2062</span> Nguyen Trung Hieu</span><span data-i="foot">QA/QC Tester · Ho Chi Minh City</span></div></footer>
 
@@ -656,7 +660,7 @@ function renderHunt(){const t=T[lang],n=hunt.found.size;$("hpMiniN").textContent
   $("hpBar").innerHTML=[1,2,3,4,5].map(i=>`<i class="${hunt.found.has(i)?'on':''}"></i>`).join("");
   const done=n===5;
   $("hpHelp").textContent=done?(hunt.revealed?t.huntRevealed:t.huntDone):t.huntHelp;
-  const c=$("hpCard");c.hidden=!hunt.last;c.innerHTML=huntCard(hunt.last)+(done?`<div class="hp-acts"><a class="btn" href="#contact" id="hpHire">${esc(t.huntHire)}</a></div>`:"");
+  const c=$("hpCard");c.hidden=!hunt.last;c.innerHTML=huntCard(hunt.last);$("hpHire").hidden=!done;$("hpEnd").classList.toggle("ghost",done);{const li=L.querySelector("[aria-current=true]")?.parentElement;if(li){const top=li.offsetTop-L.offsetTop;if(top<L.scrollTop)L.scrollTop=top;else if(top+li.offsetHeight>L.scrollTop+L.clientHeight)L.scrollTop=top+li.offsetHeight-L.clientHeight}else L.scrollTop=0}
   $("hpReveal").hidden=done;if(hunt.on)requestAnimationFrame(padHunt);
   document.querySelectorAll("[data-bug]").forEach(el=>el.classList.toggle("found",hunt.found.has(+el.dataset.bug)));}
 
@@ -694,7 +698,7 @@ document.addEventListener("click",e=>{if(!hunt.on)return;const el=e.target.close
   if(isNew){let cx=e.clientX,cy=e.clientY;if(!cx&&!cy){const r=el.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2}squash(cx,cy);
     const b=$("hpCount");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");
     if(hunt.found.size===5&&!hunt.revealed)setTimeout(confetti,250)}},true);
-document.addEventListener("click",e=>{if(e.target.id==="hpHire")endHunt()});
+document.addEventListener("click",e=>{if(e.target.closest("#hpHire"))endHunt()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&hunt.on)endHunt()});
 document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(!g||!hunt.on)return;const n=+g.dataset.goto,el=document.querySelector(`[data-bug="${n}"]`);hunt.last=n;renderHunt();if(el){const P=$("hpanel");P.classList.add("min");padHunt();const top=(document.querySelector(".top")||{}).offsetHeight||64;
     requestAnimationFrame(()=>{const pr=P.getBoundingClientRect(),r=el.getBoundingClientRect(),free=pr.top-top,mid=top+free/2;
