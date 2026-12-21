@@ -96,6 +96,29 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .sev{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:4px;border:1px solid currentColor;color:var(--acc);font-size:11px}
 .hp-acts{display:flex;gap:8px;margin-top:14px}.hp-acts [hidden]{display:none}.hp-acts .btn{min-height:38px;padding:0 14px;font-size:14px}
 </style>
+<style>
+/* motion: only active when JS adds .fx (motion allowed) */
+.fx .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.fx .rv.in{opacity:1;transform:none}
+.pj,.ed,.au-card,.kpis div{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.cs-card{transition:border-color .25s ease}
+@media(hover:hover){.pj:hover,.ed:hover,.au-card:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 18px 36px -24px rgba(0,0,0,.45)}
+.cs-card:hover{border-top-color:var(--acc)}.kpis div:hover{box-shadow:inset 0 -3px 0 var(--acc)}}
+.fx .term.tw .ln{display:block;opacity:0}
+.fx .term.tw .ln.on{opacity:1}
+.fx .term.tw .ln.ty{overflow:hidden;white-space:pre;max-width:0;animation:ty var(--d) steps(var(--n)) forwards}
+@keyframes ty{to{max-width:calc(var(--n) * 1ch + 1ch)}}
+.term .cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-.2em;background:#e9e6e1;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.fx #cs2Dg.anim .row{opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
+.fx #cs2Dg.anim.play .row{opacity:1;transform:none}
+.fx #cs2Dg.anim.play .r0{transition-delay:3.1s}.fx #cs2Dg.anim.play .r1{transition-delay:3.7s}
+.fx #cs2Dg.anim .prog{stroke-dashoffset:1}
+.fx #cs2Dg.anim.play .prog{animation:prog 3s linear forwards}
+@keyframes prog{to{stroke-dashoffset:0}}
+.fx #cs2Dg.anim.play .bad{animation:pulse .9s ease-in-out 4.3s 3}
+@keyframes pulse{50%{stroke-width:5;fill:color-mix(in srgb,var(--acc) 14%,var(--panel))}}
+</style>
 <section class="band hero" id="top"><div class="wrap">
   <div>
     <p class="role" data-i="role">QA/QC Tester · Quality Assurance</p>
@@ -511,20 +534,20 @@ cards:[["Quy tắc nghiệp vụ",["Chủ sân đồng ý lượt đặt → g�
 function flowSvg(c){const x=[70,230,390,550],e=esc;
   return `<svg class="flow" viewBox="0 0 640 312" role="img" aria-label="${e(c.flow.join(' → '))}">
   <line x1="70" y1="52" x2="550" y2="52" stroke="var(--line)" stroke-width="3"/>
-  <line x1="390" y1="52" x2="550" y2="52" stroke="var(--acc)" stroke-width="3" stroke-dasharray="6 5"/>
+  <line x1="390" y1="52" x2="550" y2="52" stroke="var(--acc)" stroke-width="3" stroke-dasharray="6 5" opacity=".35"/><line class="prog" x1="390" y1="52" x2="550" y2="52" stroke="var(--acc)" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/>
   ${x.map((cx,i)=>`<circle cx="${cx}" cy="52" r="${i===3?11:8}" fill="${i===3?'var(--acc)':'var(--panel)'}" stroke="${i===3?'var(--acc)':'var(--ink)'}" stroke-width="2"/><text x="${cx}" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${e(c.flow[i])}</text>`).join('')}
-  <text x="470" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--acc)">15:00</text>
-  ${[0,1].map(r=>{const y=130+r*86,bad=r===1;return `
+  <text class="cd" x="470" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--acc)">15:00</text>
+  ${[0,1].map(r=>{const y=130+r*86,bad=r===1;return `<g class="row r${r}">
     <text x="20" y="${y+30}" font-size="13" font-weight="700" fill="${bad?'var(--acc)':'var(--mut)'}">${e(c.rows[r])}</text>
     <rect x="150" y="${y}" width="200" height="52" rx="6" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
     <text x="170" y="${y+31}" font-size="13" fill="var(--ink)">✓ ${e(c.notice)}</text>
-    <rect x="372" y="${y}" width="250" height="52" rx="6" fill="${bad?'var(--panel)':'var(--alt)'}" stroke="${bad?'var(--acc)':'var(--line)'}" stroke-width="2" ${bad?'':'stroke-dasharray="5 4"'}/>
+    <rect class="${bad?'bad':''}" x="372" y="${y}" width="250" height="52" rx="6" fill="${bad?'var(--panel)':'var(--alt)'}" stroke="${bad?'var(--acc)':'var(--line)'}" stroke-width="2" ${bad?'':'stroke-dasharray="5 4"'}/>
     <text x="392" y="${y+31}" font-size="13" font-weight="700" fill="${bad?'var(--ink)':'var(--mut)'}">${bad?'✗':'🔒'} ${e(c.btn)}</text>
-    <text x="608" y="${y+31}" text-anchor="end" font-size="12" fill="${bad?'var(--acc)':'var(--mut)'}">${e(bad?c.enabled:c.locked)}</text>`}).join('')}
+    <text x="608" y="${y+31}" text-anchor="end" font-size="12" fill="${bad?'var(--acc)':'var(--mut)'}">${e(bad?c.enabled:c.locked)}</text></g>`}).join('')}
   </svg>`}
 function renderCase2(){const c=CASE2[lang];
   $("cs2Meta").innerHTML=c.meta.map(x=>`<span>${esc(x)}</span>`).join("");
-  $("cs2Dg").innerHTML=flowSvg(c);
+  $("cs2Dg").innerHTML=flowSvg(c);if($("cs2Dg").dataset.done){const t=$("cs2Dg").querySelector(".cd");if(t)t.textContent="00:00"}
   $("cs2Grid").innerHTML=c.cards.map(([h,l])=>`<div class="cs-card"><h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");}
 
 const HB={en:[["Trivial","Typo in the About heading","Heading reads “Abuot”.","Heading reads “About”."],
@@ -603,6 +626,37 @@ $("cf").addEventListener("submit",e=>{
   s.scrollIntoView({block:"nearest"});
 });
 render();
+}
+</script>
+<script>
+{
+const motionOK=!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window;
+if(motionOK){
+  const root=document.documentElement;root.classList.add("fx");
+  const io=(cb,th=.2)=>new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);cb(e.target)}}),{threshold:th,rootMargin:"0px 0px -8% 0px"});
+  // 1. reveal on scroll (static containers only, so language re-render keeps content visible)
+  const rv=io(el=>el.classList.add("in"),.12);
+  const groups=[".sec-h",".about .sum",".kpis",".skills > div",".co","#projList",".cs-top > *","#csGrid","#cs2Grid",".au > *",".tabs","#docBox",".ed",".ct .wrap > div"];
+  document.querySelectorAll(groups.join(",")).forEach(el=>{if(el.closest(".hero"))return;const sib=[...el.parentElement.children].filter(x=>x.matches(groups.join(",")));el.style.transitionDelay=Math.min(sib.indexOf(el),4)*90+"ms";el.classList.add("rv");rv.observe(el)});
+  // 2. KPI count-up
+  const kp=io(box=>{box.querySelectorAll("b").forEach(b=>{const el=b.querySelector(".h-off")||b;const m=el.textContent.match(/^(\d+(?:\.\d+)?)(.*)$/);if(!m)return;
+    const to=parseFloat(m[1]),dec=(m[1].split(".")[1]||"").length,suf=m[2],t0=performance.now(),D=1300;
+    const step=now=>{const p=Math.min((now-t0)/D,1),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec)+suf;if(p<1)requestAnimationFrame(step)};el.textContent=(0).toFixed(dec)+suf;requestAnimationFrame(step)})},.4);
+  const kb=document.querySelector(".kpis");if(kb)kp.observe(kb);
+  // 6. terminal typing
+  const term=document.querySelector("#automation .term");
+  if(term){const lines=term.innerHTML.split("\n");
+    term.innerHTML=lines.map(l=>`<span class="ln">${l}</span>`).join("");term.classList.add("tw");
+    io(t=>{let at=150;t.querySelectorAll(".ln").forEach(ln=>{const cmd=!ln.querySelector(".c");const n=Math.max(ln.textContent.length,1);
+      if(cmd){const d=Math.min(n*32,1400);ln.style.setProperty("--n",n);ln.style.setProperty("--d",d+"ms");setTimeout(()=>{ln.classList.add("on","ty")},at);at+=d+260}
+      else{setTimeout(()=>ln.classList.add("on"),at);at+=320}});
+      setTimeout(()=>{t.insertAdjacentHTML("beforeend",'<span class="ln on"><span class="y">$</span> <span class="cur" aria-hidden="true"></span></span>')},at);},.35).observe(term)}
+  // 7. case 02 diagram plays the 15-minute window
+  const dg=document.getElementById("cs2Dg");
+  if(dg){dg.classList.add("anim");io(box=>{box.classList.add("play");const t0=performance.now(),D=3000;
+    const tick=now=>{const p=Math.min((now-t0)/D,1),left=Math.round(900*(1-p)),txt=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");const cd=box.querySelector(".cd");if(cd)cd.textContent=txt;if(p<1)requestAnimationFrame(tick);else box.dataset.done="1"};
+    requestAnimationFrame(tick)},.45).observe(dg)}
+}
 }
 </script>
 </body>
