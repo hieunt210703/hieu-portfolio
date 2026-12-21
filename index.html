@@ -114,7 +114,7 @@ body.menu-open{overflow:hidden}
 :root.hunt .totop{opacity:0;pointer-events:none}
 .totop:hover{border-color:var(--ink)}.totop:hover .arr{transform:translateY(-2px)}.totop .arr{transition:transform .2s}
 .totop .ring{position:absolute;inset:-1px;width:52px;height:52px;transform:rotate(-90deg)}
-.totop .ring circle{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:var(--p,1)}
+.totop .ring circle{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:var(--p,1)}.totop.full .ring circle{stroke-dasharray:none;stroke-dashoffset:0}
 @media(min-width:900px){.totop{right:24px;bottom:24px}}
 .hp-mini{display:none}
 .hpanel.min{padding:6px;width:min(420px,calc(100% - 32px));border-radius:999px}
@@ -673,7 +673,7 @@ const spy=[...document.querySelectorAll(".nav a")].map(a=>[a,document.querySelec
 function spyUpdate(){const line=innerHeight*.35;let cur=null;for(const [a,sec] of spy){if(sec.getBoundingClientRect().top<=line)cur=a}spy.forEach(([a])=>a.setAttribute("aria-current",a===cur?"true":"false"))}
 addEventListener("scroll",()=>requestAnimationFrame(spyUpdate),{passive:true});spyUpdate();
 const toTop=$("toTop");let ttRaf=0;
-function ttUpdate(){ttRaf=0;const de=document.documentElement,vh=(window.visualViewport&&visualViewport.height)||de.clientHeight,max=de.scrollHeight-vh,y=scrollY,show=y>vh*.8,prog=max<=0||max-y<=8?1:Math.min(Math.max(y/max,0),1);toTop.classList.toggle("show",show);toTop.tabIndex=show?0:-1;toTop.setAttribute("aria-hidden",show?"false":"true");toTop.style.setProperty("--p",(1-prog).toFixed(4))}
+function ttUpdate(){ttRaf=0;const de=document.documentElement,vh=(window.visualViewport&&visualViewport.height)||de.clientHeight,max=de.scrollHeight-vh,y=scrollY,show=y>vh*.8,prog=max<=0||max-y<=8?1:Math.min(Math.max(y/max,0),1);toTop.classList.toggle("show",show);toTop.tabIndex=show?0:-1;toTop.setAttribute("aria-hidden",show?"false":"true");toTop.style.setProperty("--p",(1-prog).toFixed(4));toTop.classList.toggle("full",prog>=.999)}
 addEventListener("scroll",()=>{if(!ttRaf)ttRaf=requestAnimationFrame(ttUpdate)},{passive:true});addEventListener("resize",ttUpdate);window.visualViewport&&visualViewport.addEventListener("resize",ttUpdate);ttUpdate();
 toTop.addEventListener("click",()=>{scrollTo({top:0,behavior:calm()?"auto":"smooth"});document.querySelector(".brand")?.focus({preventScroll:true})});
 function startHunt(){$("hpanel").classList.remove("min");hunt.on=true;setTimeout(padHunt);hunt.found.clear();hunt.last=0;hunt.revealed=false;root.classList.add("hunt");$("hpanel").hidden=false;renderHunt();$("hpClose").focus({preventScroll:true})}
