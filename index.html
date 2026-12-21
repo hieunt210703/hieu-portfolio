@@ -51,7 +51,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 <header class="top"><div class="wrap">
   <a class="brand" href="#top">Nguyen Trung Hieu</a>
   <nav class="nav" aria-label="Sections">
-    <a href="#about" data-i="nAbout">About</a><a href="#skills" data-i="nSkills">Skills</a><a href="#experience" data-i="nExp">Experience</a><a href="#case" data-i="nCase">Case study</a><a href="#samples" data-i="nSamples">Test samples</a><a href="#education" data-i="nEdu">Education</a><a href="#contact" data-i="nContact">Contact</a>
+    <a href="#about" data-i="nAbout">About</a><a href="#skills" data-i="nSkills">Skills</a><a href="#experience" data-i="nExp">Experience</a><a href="#case" data-i="nCase">Case studies</a><a href="#automation" data-i="nAuto">Automation</a><a href="#samples" data-i="nSamples">Test samples</a><a href="#education" data-i="nEdu">Education</a><a href="#contact" data-i="nContact">Contact</a>
   </nav>
   <div class="tools">
     <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="vi" aria-pressed="false">VI</button></div>
@@ -74,15 +74,38 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 #cvMsg{margin-top:12px}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.shot{max-width:420px;order:-1}.facts{flex-direction:column}.facts dd{white-space:normal}}
 </style>
+<style>
+.cs-num{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.cs2{margin-top:clamp(48px,6vw,80px);padding-top:clamp(32px,4vw,48px);border-top:2px solid var(--ink)}
+.flow{width:100%;height:auto;display:block}
+.hunt-cta{margin-top:18px;font-size:15px;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.lk{border:0;background:none;padding:6px 0;font:inherit;font-weight:700;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.h-on{display:none}:root.hunt .h-on{display:inline}:root.hunt .h-off{display:none}
+:root.hunt [data-bug]{cursor:crosshair}
+:root.hunt #cvBtn{transform:translate(6px,8px) rotate(-2.5deg)}
+:root.hunt [data-bug].found{outline:2px dashed var(--acc);outline-offset:4px;border-radius:4px}
+:root.hunt [data-bug].found.miss{outline-style:dotted;outline-color:var(--mut)}
+.hpanel{position:fixed;right:16px;bottom:16px;z-index:20;width:min(360px,calc(100% - 32px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 48px -18px rgba(0,0,0,.5);padding:16px 18px}
+.hpanel[hidden]{display:none}
+.hp-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hp-top b{font-size:22px}.hp-bar{display:flex;gap:4px;margin:10px 0 6px}.hp-bar i{flex:1;height:6px;border-radius:3px;background:var(--line)}.hp-bar i.on{background:var(--acc)}
+.hp-x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.hcard{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.hcard .id{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.03em}.hcard h4{margin:4px 0 8px;font-size:15px}
+.hcard dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;margin:0}.hcard dt{color:var(--mut)}.hcard dd{margin:0}
+.sev{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:4px;border:1px solid currentColor;color:var(--acc);font-size:11px}
+.hp-acts{display:flex;gap:8px;margin-top:14px}.hp-acts [hidden]{display:none}.hp-acts .btn{min-height:38px;padding:0 14px;font-size:14px}
+</style>
 <section class="band hero" id="top"><div class="wrap">
   <div>
     <p class="role" data-i="role">QA/QC Tester · Quality Assurance</p>
     <h1>Nguyen Trung Hieu</h1>
-    <p class="lede" data-i="lede">QA/QC Tester with one year of hands-on experience in Web, Mobile, and API testing.</p>
+    <p class="lede" data-i="lede">QA/QC Tester with 1.5 years of hands-on experience in Web, Mobile, and API testing.</p>
     <div class="acts">
-      <a class="btn" id="cvBtn" href="https://hieu-portfolio-nu.vercel.app/NguyenTrungHieu%20-%20QA%20Tester.pdf" download="NguyenTrungHieu - QA Tester.pdf" target="_blank" rel="noopener" data-i="cv">Download CV</a>
+      <a class="btn" id="cvBtn" data-bug="2" href="https://hieu-portfolio-nu.vercel.app/NguyenTrungHieu%20-%20QA%20Tester.pdf" download="NguyenTrungHieu - QA Tester.pdf" target="_blank" rel="noopener" data-i="cv">Download CV</a>
       <a class="btn ghost" href="#contact" data-i="hire">Contact me</a>
     </div>
+    <p class="hunt-cta"><span class="bugi" aria-hidden="true">🐞</span><span data-i="huntCta">Tester’s challenge: I can plant 5 bugs on this page.</span> <button type="button" class="lk" id="huntGo" data-i="huntGo">Start the bug hunt →</button></p>
     <dl class="facts">
       <div><dt data-i="fLoc">Location</dt><dd>Binh Chieu, HCM City</dd></div>
       <div><dt>Email</dt><dd>leo.nguyen.work03@gmail.com</dd></div>
@@ -101,10 +124,10 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band alt about" id="about"><div class="wrap">
-  <div><div class="sec-h"><h2 data-i="hAbout">About</h2></div><p class="sum" data-i="summary">QA/QC Tester with one year of hands-on experience in Web, Mobile, and API testing. Skilled in requirement analysis, test-case and checklist design, exploratory testing, and defect management. Experienced in validating end-to-end business workflows and AI-generated results. Use AI-assisted workflows for test analysis and output review while developing automation-testing skills.</p></div>
+  <div><div class="sec-h"><h2 data-bug="1"><span class="h-off" data-i="hAbout">About</span><span class="h-on" data-i="hAboutBug">Abuot</span></h2></div><p class="sum" data-i="summary">QA/QC Tester with 1.5 years of hands-on experience in Web, Mobile, and API testing. Skilled in requirement analysis, test-case and checklist design, exploratory testing, and defect management. Experienced in validating end-to-end business workflows and AI-generated results. Use AI-assisted workflows for test analysis and output review while developing automation testing skills.</p></div>
   <div class="kpis">
-    <div><b>1 yr</b><span data-i="k1">hands-on QA/QC</span></div>
-    <div><b>4</b><span data-i="k2">products tested</span></div>
+    <div><b>1.5 yrs</b><span data-i="k1">hands-on QA/QC</span></div>
+    <div data-bug="3"><b><span class="h-off">4</span><span class="h-on">-1</span></b><span data-i="k2">products tested</span></div>
     <div><b class="sm">Web · Mobile · API</b><span data-i="k3">testing scope</span></div>
     <div><b>3.65/4.0</b><span data-i="k4">GPA, FPT Polytechnic</span></div>
   </div>
@@ -152,9 +175,10 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(max-width:900px){.cs-top{grid-template-columns:1fr}.cs-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.cs-grid,.legend{grid-template-columns:1fr}}
 </style>
 <section class="band" id="case"><div class="wrap">
-  <div class="sec-h"><h2 data-i="hCase">Case study</h2><span class="note" data-i="caseNote">Client project — product name and internal details withheld.</span></div>
+  <div class="sec-h"><h2 data-i="hCase">Case studies</h2><span class="note" data-i="caseNote">Client projects — product names and internal details withheld.</span></div>
   <div class="cs-top">
     <div>
+      <p class="cs-num" data-i="cs1Num">Case 01 · OCR translation app</p>
       <p class="cs-lede" data-i="csTitle">When translated text escapes the speech bubble</p>
       <p data-i="csIntro">A released OCR translation app lets users translate comic pages in place. During exploratory testing I went looking for pages where speech bubbles sit close together, and found that the translated text was often merged, misplaced or spilling over the artwork.</p>
       <div class="meta" id="csMeta"></div>
@@ -201,6 +225,48 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
     </figure>
   </div>
   <div class="cs-grid" id="csGrid"></div>
+  <div class="cs2" id="case2">
+  <div class="cs-top">
+    <div>
+      <p class="cs-num" data-i="cs2Num">Case 02 · Online sports venue booking</p>
+      <p class="cs-lede" data-i="cs2Title">The pay button that ignored the clock</p>
+      <p data-i="cs2Intro"></p>
+      <div class="meta" id="cs2Meta"></div>
+    </div>
+    <figure class="diag" style="margin:0"><div id="cs2Dg"></div>
+      <figcaption class="note" style="margin-top:8px" data-i="cs2Note">Simplified diagram of the flow — no real screens shown.</figcaption>
+    </figure>
+  </div>
+  <div class="cs-grid" id="cs2Grid"></div>
+  </div>
+</div></section>
+
+<style>
+.au{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.au-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}
+.au-card h3{font-size:21px;margin:10px 0 8px}.au-card p{color:var(--mut);font-size:15px}
+.wip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.wip i{width:8px;height:8px;border-radius:50%;background:#d4a017}
+.term{background:#151413;color:#e9e6e1;border-radius:8px;padding:18px 20px;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;border:1px solid #2c2a27;margin:0}
+.term .c{color:#8f8a83}.term .g{color:#6fcf97}.term .y{color:#e8c25a}
+@media(max-width:760px){.au{grid-template-columns:1fr}}
+</style>
+<section class="band" id="automation" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="sec-h"><h2 data-i="hAuto">Automation</h2><span class="note" data-i="autoNote">What I’m building next to my manual testing.</span></div>
+  <div class="au">
+    <div class="au-card">
+      <span class="wip"><i></i><span data-i="autoWip">In progress</span></span>
+      <h3 data-i="autoT">Web automation framework in Java</h3>
+      <p data-i="autoD">A Java framework for web UI test automation. I’m building it against demo websites first, so the same structure can be reused on real projects at work.</p>
+      <div class="acts" style="margin-top:18px"><a class="btn ghost" href="https://github.com/jerky-work03/automation-framework" target="_blank" rel="noopener" data-i="autoGh">View on GitHub</a></div>
+    </div>
+    <pre class="term" aria-label="Terminal illustration"><span class="c" data-i="autoC1"># manual testing is my core</span>
+<span class="g">✓</span> requirement analysis
+<span class="g">✓</span> test design &amp; exploratory testing
+<span class="g">✓</span> API &amp; data checks
+<span class="c" data-i="autoC2"># automation is what I’m adding next</span>
+<span class="y">…</span> <span data-i="autoL">java web automation framework</span></pre>
+  </div>
 </div></section>
 
 <style>
@@ -243,11 +309,11 @@ td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}td:first-
 .ed{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 22px}.ed .d{font-size:14px;color:var(--mut);white-space:nowrap}.ed p{margin-top:4px}
 @media(max-width:600px){.edu{grid-template-columns:1fr}}
 </style>
-<section class="band" id="education"><div class="wrap">
+<section class="band" id="education" style="border-top:1px solid var(--line)"><div class="wrap">
   <div class="sec-h"><h2 data-i="hEdu">Education</h2></div>
   <div class="edu">
     <div class="ed"><span class="d" data-i="e1d">09/2025 – Present</span><h3 style="margin-top:6px">University of Information Technology (UIT)</h3><p class="mut" data-i="e1">Bachelor of Information Technology</p></div>
-    <div class="ed"><span class="d">07/2022 – 02/2025</span><h3 style="margin-top:6px">FPT Polytechnic College</h3><p class="mut" data-i="e2">Software Development</p><p><b>GPA: 3.65/4.0</b></p></div>
+    <div class="ed"><span class="d" data-bug="4"><span>07/2022 – </span><span class="h-off">02/2025</span><span class="h-on">02/2021</span></span><h3 style="margin-top:6px">FPT Polytechnic College</h3><p class="mut" data-i="e2">Software Development</p><p><b>GPA: 3.65/4.0</b></p></div>
   </div>
 </div></section>
 
@@ -282,24 +348,31 @@ input,textarea{font-family:inherit;font-size:16px;line-height:1.5;padding:12px 1
   </div>
 </div></section>
 
-<footer class="band" style="padding-block:28px;border-top:1px solid var(--line)"><div class="wrap note" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span>© 2026 Nguyen Trung Hieu</span><span data-i="foot">QA/QC Tester · Ho Chi Minh City</span></div></footer>
+<div class="hpanel" id="hpanel" hidden role="dialog" aria-labelledby="hpTitle">
+  <div class="hp-top"><div><span class="note" id="hpTitle" data-i="huntTitle">Bug hunt</span><br><b id="hpCount">0/5</b> <span data-i="huntFound">bugs found</span></div><button type="button" class="hp-x" id="hpClose" aria-label="End bug hunt">×</button></div>
+  <div class="hp-bar" id="hpBar"></div>
+  <p class="note" id="hpHelp" data-i="huntHelp">Click anything on the page that looks wrong.</p>
+  <div class="hcard" id="hpCard" hidden></div>
+  <div class="hp-acts"><button type="button" class="btn ghost" id="hpReveal" data-i="huntReveal">Reveal all</button><button type="button" class="btn" id="hpEnd" data-i="huntEnd">Fix the page</button></div>
+</div>
+<footer class="band" style="padding-block:28px;border-top:1px solid var(--line)"><div class="wrap note" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span data-bug="5">© <span class="h-off">2026</span><span class="h-on">2062</span> Nguyen Trung Hieu</span><span data-i="foot">QA/QC Tester · Ho Chi Minh City</span></div></footer>
 
 <script>
 {
 const EMAIL = "leo.nguyen.work03@gmail.com";
 const T = {
-en:{toBug:"Read the full bug report",nCase:"Case study",hCase:"Case study",caseNote:"Client project — product name and internal details withheld.",csTitle:"When translated text escapes the speech bubble",csIntro:"A released OCR translation app lets users translate comic pages in place. During exploratory testing I went looking for pages where speech bubbles sit close together, and found that the translated text was often merged, misplaced or spilling over the artwork.",dgNote:"Simplified redraw — original screenshots are not shown.",dgB:"Source page",dgA:"After translation",nAbout:"About",nSkills:"Skills",nExp:"Experience",nSamples:"Test samples",nEdu:"Education",nContact:"Contact",
-role:"QA/QC Tester · Quality Assurance",lede:"QA/QC Tester with one year of hands-on experience in Web, Mobile, and API testing.",cv:"Download CV",hire:"Contact me",fLoc:"Location",fPhone:"Phone",open:"Open to QA/QC roles",
-hAbout:"About",summary:"QA/QC Tester with one year of hands-on experience in Web, Mobile, and API testing. Skilled in requirement analysis, test-case and checklist design, exploratory testing, and defect management. Experienced in validating end-to-end business workflows and AI-generated results. Use AI-assisted workflows for test analysis and output review while developing automation-testing skills.",
+en:{hAboutBug:"Abuot",nAuto:"Automation",hAuto:"Automation",autoNote:"What I’m building next to my manual testing.",autoWip:"In progress",autoT:"Web automation framework in Java",autoD:"A Java framework for web UI test automation. I’m building it against demo websites first, so the same structure can be reused on real projects at work.",autoGh:"View on GitHub",autoC1:"# manual testing is my core",autoC2:"# automation is what I’m adding next",autoL:"java web automation framework",cs1Num:"Case 01 · OCR translation app",cs2Num:"Case 02 · Online sports venue booking",cs2Title:"The pay button that ignored the clock",cs2Intro:"Once a venue owner accepts a booking, the player receives the payment details and has 15 minutes to transfer the money. The business rule says that when the window closes, the player is notified and the “I’ve transferred” button is locked. Testing the time-out path, I found that the notice went out — but the button stayed enabled and could still be clicked.",cs2Note:"Simplified diagram of the flow — no real screens shown.",huntCta:"Tester’s challenge: I can plant 5 bugs on this page.",huntGo:"Start the bug hunt →",huntTitle:"Bug hunt",huntFound:"bugs found",huntHelp:"Click anything on the page that looks wrong.",huntReveal:"Reveal all",huntEnd:"Fix the page",huntDone:"All 5 found — nice catch. That’s how I look at every build.",huntRevealed:"Here they are. Every bug gets a report like this one.",huntAct:"Actual",huntExp:"Expected",huntHire:"Let’s talk",toBug:"Read the full bug report",nCase:"Case studies",hCase:"Case studies",caseNote:"Client projects — product names and internal details withheld.",csTitle:"When translated text escapes the speech bubble",csIntro:"A released OCR translation app lets users translate comic pages in place. During exploratory testing I went looking for pages where speech bubbles sit close together, and found that the translated text was often merged, misplaced or spilling over the artwork.",dgNote:"Simplified redraw — original screenshots are not shown.",dgB:"Source page",dgA:"After translation",nAbout:"About",nSkills:"Skills",nExp:"Experience",nSamples:"Test samples",nEdu:"Education",nContact:"Contact",
+role:"QA/QC Tester · Quality Assurance",lede:"QA/QC Tester with 1.5 years of hands-on experience in Web, Mobile, and API testing.",cv:"Download CV",hire:"Contact me",fLoc:"Location",fPhone:"Phone",open:"Open to QA/QC roles",
+hAbout:"About",summary:"QA/QC Tester with 1.5 years of hands-on experience in Web, Mobile, and API testing. Skilled in requirement analysis, test-case and checklist design, exploratory testing, and defect management. Experienced in validating end-to-end business workflows and AI-generated results. Use AI-assisted workflows for test analysis and output review while developing automation testing skills.",
 k1:"hands-on QA/QC",k2:"products tested",k3:"testing scope",k4:"GPA, FPT Polytechnic",hSkills:"Skills",core:"Core skills",tech:"Tools & technical",hExp:"Experience",contrib:"Relevant QA contributions",
 hSamples:"Test samples",sampleNote:"Test cases and checklist are illustrative. The bug report is adapted from a real client project, with identifying details removed.",tTc:"Test cases",tBug:"Bug report",tChk:"Checklist",
 hEdu:"Education",e1d:"09/2025 – Present",e1:"Bachelor of Information Technology",e2:"Software Development",
 hContact:"Contact",ctIntro:"Hiring for a QA/QC role or want to talk about a project? Send a message or reach me directly.",copy:"Copy",copied:"Copied",lName:"Your name",lEmail:"Your email",lMsg:"Message",send:"Prepare email",foot:"QA/QC Tester · Ho Chi Minh City",
 cvSoon:"The PDF link is being updated. Email me and I'll send the CV right away.",err:"Please fill in your name, a valid email and a message.",
 sentH:"Your email is ready",sentP:"Open it in your email app to send. If nothing opens, copy the message and send it to ",openMail:"Open email app",copyMsg:"Copy message",subj:"Portfolio contact from ",dark:"Switch to dark mode",light:"Switch to light mode"},
-vi:{toBug:"Xem bug report đầy đủ",nCase:"Case study",hCase:"Case study",caseNote:"Dự án khách hàng — đã ẩn tên sản phẩm và thông tin nội bộ.",csTitle:"Khi bản dịch tràn ra khỏi ô thoại",csIntro:"Một ứng dụng dịch bằng OCR đã phát hành cho phép người dùng dịch trực tiếp trang truyện tranh. Khi test khám phá, mình chủ động tìm những trang có các ô thoại nằm sát nhau và phát hiện bản dịch thường bị gộp, đặt sai vị trí hoặc tràn đè lên hình vẽ.",dgNote:"Hình vẽ lại giản lược — không dùng ảnh chụp gốc.",dgB:"Trang gốc",dgA:"Sau khi dịch",nAbout:"Giới thiệu",nSkills:"Kỹ năng",nExp:"Kinh nghiệm",nSamples:"Tài liệu test mẫu",nEdu:"Học vấn",nContact:"Liên hệ",
-role:"QA/QC Tester · Đảm bảo chất lượng",lede:"QA/QC Tester với một năm kinh nghiệm thực tế kiểm thử Web, Mobile và API.",cv:"Tải CV",hire:"Liên hệ",fLoc:"Địa chỉ",fPhone:"Điện thoại",open:"Đang tìm vị trí QA/QC",
-hAbout:"Giới thiệu",summary:"QA/QC Tester với một năm kinh nghiệm thực tế kiểm thử Web, Mobile và API. Thành thạo phân tích yêu cầu, thiết kế test case và checklist, kiểm thử khám phá và quản lý lỗi. Có kinh nghiệm kiểm tra các luồng nghiệp vụ end-to-end và kết quả do AI tạo ra. Sử dụng quy trình có AI hỗ trợ để phân tích kiểm thử và rà soát đầu ra, đồng thời đang phát triển kỹ năng kiểm thử tự động.",
+vi:{hAboutBug:"Giới thiêu",nAuto:"Automation",hAuto:"Automation",autoNote:"Thứ mình đang xây thêm bên cạnh kiểm thử thủ công.",autoWip:"Đang thực hiện",autoT:"Framework kiểm thử tự động web bằng Java",autoD:"Framework Java để tự động hoá kiểm thử giao diện web. Mình xây trên các trang demo trước, để có thể dùng lại cấu trúc này cho dự án thật ở công ty.",autoGh:"Xem trên GitHub",autoC1:"# kiểm thử thủ công là thế mạnh chính",autoC2:"# automation là thứ mình đang bổ sung",autoL:"framework automation web bằng java",cs1Num:"Case 01 · Ứng dụng dịch OCR",cs2Num:"Case 02 · Nền tảng đặt sân thể thao",cs2Title:"Nút “Đã chuyển tiền” không chịu khoá sau 15 phút",cs2Intro:"Sau khi chủ sân đồng ý lượt đặt, người chơi nhận thông tin thanh toán và có 15 phút để chuyển tiền. Theo quy tắc nghiệp vụ, hết 15 phút thì hệ thống thông báo cho người chơi rằng đã hết thời gian thanh toán và khoá nút “Đã chuyển tiền”. Khi test luồng hết hạn, mình thấy thông báo vẫn được gửi — nhưng nút vẫn bật và vẫn bấm được.",cs2Note:"Sơ đồ giản lược của luồng — không dùng màn hình thật.",huntCta:"Thử thách cho tester: mình có thể cài 5 lỗi vào trang này.",huntGo:"Bắt đầu săn bug →",huntTitle:"Săn bug",huntFound:"lỗi đã tìm thấy",huntHelp:"Bấm vào bất cứ chỗ nào trên trang trông có vẻ sai.",huntReveal:"Hiện tất cả",huntEnd:"Sửa trang",huntDone:"Tìm đủ 5 lỗi — tinh mắt đấy. Mình cũng soi từng bản build như vậy.",huntRevealed:"Đây là 5 lỗi. Lỗi nào mình cũng viết report như thế này.",huntAct:"Thực tế",huntExp:"Mong đợi",huntHire:"Liên hệ mình",toBug:"Xem bug report đầy đủ",nCase:"Case study",hCase:"Case study",caseNote:"Dự án khách hàng — đã ẩn tên sản phẩm và thông tin nội bộ.",csTitle:"Khi bản dịch tràn ra khỏi ô thoại",csIntro:"Một ứng dụng dịch bằng OCR đã phát hành cho phép người dùng dịch trực tiếp trang truyện tranh. Khi test khám phá, mình chủ động tìm những trang có các ô thoại nằm sát nhau và phát hiện bản dịch thường bị gộp, đặt sai vị trí hoặc tràn đè lên hình vẽ.",dgNote:"Hình vẽ lại giản lược — không dùng ảnh chụp gốc.",dgB:"Trang gốc",dgA:"Sau khi dịch",nAbout:"Giới thiệu",nSkills:"Kỹ năng",nExp:"Kinh nghiệm",nSamples:"Tài liệu test mẫu",nEdu:"Học vấn",nContact:"Liên hệ",
+role:"QA/QC Tester · Đảm bảo chất lượng",lede:"QA/QC Tester với 1,5 năm kinh nghiệm thực tế kiểm thử Web, Mobile và API.",cv:"Tải CV",hire:"Liên hệ",fLoc:"Địa chỉ",fPhone:"Điện thoại",open:"Đang tìm vị trí QA/QC",
+hAbout:"Giới thiệu",summary:"QA/QC Tester với 1,5 năm kinh nghiệm thực tế kiểm thử Web, Mobile và API. Thành thạo phân tích yêu cầu, thiết kế test case và checklist, kiểm thử khám phá và quản lý lỗi. Có kinh nghiệm kiểm tra các luồng nghiệp vụ end-to-end và kết quả do AI tạo ra. Sử dụng quy trình có AI hỗ trợ để phân tích kiểm thử và rà soát đầu ra, đồng thời đang phát triển kỹ năng kiểm thử tự động.",
 k1:"kinh nghiệm QA/QC thực tế",k2:"sản phẩm đã kiểm thử",k3:"phạm vi kiểm thử",k4:"GPA, Cao đẳng FPT Polytechnic",hSkills:"Kỹ năng",core:"Kỹ năng chính",tech:"Công cụ & kỹ thuật",hExp:"Kinh nghiệm",contrib:"Đóng góp QA",
 hSamples:"Tài liệu test mẫu",sampleNote:"Test case và checklist là mẫu minh hoạ. Bug report được chuyển thể từ dự án thật của khách hàng, đã lược bỏ thông tin nhận diện.",tTc:"Test case",tBug:"Báo cáo lỗi",tChk:"Checklist",
 hEdu:"Học vấn",e1d:"09/2025 – Hiện tại",e1:"Cử nhân Công nghệ Thông tin",e2:"Phát triển phần mềm",
@@ -312,12 +385,12 @@ vi:["Phân tích yêu cầu","Lập kế hoạch & thiết kế kiểm thử","T
 const TECH={en:[["Tools","Jira, Postman, Swagger, JMeter, Taiga, Figma"],["Databases","PostgreSQL, MySQL, SQL Server, MongoDB"],["Methodologies","Agile Scrum, SDLC, STLC"],["Programming","Basic Java, Basic SQL Query Writing"],["Other skills","Analytical Thinking, Problem Solving, Attention to Detail, Team Collaboration, AI Context Preparation, AI Output Verification"]],
 vi:[["Công cụ","Jira, Postman, Swagger, JMeter, Taiga, Figma"],["Cơ sở dữ liệu","PostgreSQL, MySQL, SQL Server, MongoDB"],["Phương pháp","Agile Scrum, SDLC, STLC"],["Lập trình","Java cơ bản, viết truy vấn SQL cơ bản"],["Kỹ năng khác","Tư duy phân tích, giải quyết vấn đề, chú ý chi tiết, làm việc nhóm, chuẩn bị ngữ cảnh cho AI, kiểm chứng đầu ra AI"]]};
 const PROJ={en:[
-["Online Sports Venue Booking Platform","Web and mobile sports-venue booking platform covering schedules, bookings, and online payments.",["Analyzed user stories and acceptance criteria with product and development teams.","Designed functional, negative, and risk-focused cases for booking and schedule conflicts.","Executed end-to-end flows for venue search, booking, cancellation, payment, and notifications.","Verified role-based permissions and compared UI behavior with API responses.","Logged critical defects and re-tested fixes before release."]],
+["Online Sports Venue Booking Platform","Web and mobile sports-venue booking platform covering schedules, bookings, and online payments.",["Analyzed user stories and acceptance criteria with product and development teams.","Designed functional, negative, and boundary cases for booking, payment, and refund rules.","Executed end-to-end flows for venue search, booking, payment, cancellation, and notifications.","Validated payment statuses (success, failure, timeout) and data across UI, API, and DB.","Verified role-based permissions for user, venue owner, and admin roles.","Logged critical defects and re-tested fixes before release."]],
 ["EZ Screen Translator","Android translation application with more than 10 million downloads worldwide.",["Designed manual test cases for OCR, screen/camera/voice translation, and subscriptions.","Ran exploratory, regression, and compatibility tests across Android versions and devices.","Checked text-recognition edge cases, language switching, and screen-size differences.","Recorded issues, verified fixes, and supported release validation."]],
 ["AI-Powered Personal Planning Platform","AI-powered platform that converts user prompts into goals, milestones, and action plans.",["Analyzed requirements and designed cases for planning, reminders, progress, and reviews.","Validated rules for scheduling, plan optimization, streaks, and notification workflows.","Reviewed AI-generated outputs against expected rules and flagged date/state inconsistencies.","Cross-checked API data and user-facing plans for missing or incorrect information.","Applied AI-assisted test analysis to explore edge cases, then verified results manually."]],
 ["Event Management Platform","Event management platform covering registration, QR check-in/out, voting, and reports.",["Built checklists and executed tests for registration, QR, and voting workflows.","Performed Web/API functional and integration tests on attendee journeys.","Tracked defects in Jira, verified fixes, and supported regression checks.","Clarified acceptance criteria and key release risks with cross-functional teams."]]],
 vi:[
-["Nền tảng đặt sân thể thao trực tuyến","Nền tảng web và mobile đặt sân thể thao, gồm lịch sân, đặt chỗ và thanh toán online.",["Phân tích user story và tiêu chí chấp nhận cùng đội sản phẩm và phát triển.","Thiết kế case chức năng, case negative và case theo rủi ro cho xung đột đặt sân và lịch.","Thực thi luồng end-to-end: tìm sân, đặt sân, huỷ, thanh toán và thông báo.","Kiểm tra phân quyền theo vai trò và đối chiếu hành vi UI với phản hồi API.","Ghi nhận lỗi nghiêm trọng và retest bản sửa trước khi phát hành."]],
+["Nền tảng đặt sân thể thao trực tuyến","Nền tảng web và mobile đặt sân thể thao, gồm lịch sân, đặt chỗ và thanh toán online.",["Phân tích user story và tiêu chí chấp nhận cùng đội sản phẩm và phát triển.","Thiết kế case chức năng, negative và giá trị biên cho quy tắc đặt sân, thanh toán và hoàn tiền.","Thực thi luồng end-to-end: tìm sân, đặt sân, thanh toán, huỷ và thông báo.","Kiểm tra trạng thái thanh toán (thành công, thất bại, hết hạn) và dữ liệu giữa UI, API và DB.","Kiểm tra phân quyền cho các vai trò user, chủ sân và admin.","Ghi nhận lỗi nghiêm trọng và retest bản sửa trước khi phát hành."]],
 ["EZ Screen Translator","Ứng dụng dịch trên Android với hơn 10 triệu lượt tải toàn cầu.",["Thiết kế test case thủ công cho OCR, dịch màn hình/camera/giọng nói và gói đăng ký.","Chạy kiểm thử khám phá, hồi quy và tương thích trên nhiều phiên bản Android và thiết bị.","Kiểm tra edge case nhận dạng chữ, chuyển ngôn ngữ và khác biệt kích thước màn hình.","Ghi nhận lỗi, xác minh bản sửa và hỗ trợ kiểm tra trước phát hành."]],
 ["Nền tảng lập kế hoạch cá nhân bằng AI","Nền tảng dùng AI biến yêu cầu của người dùng thành mục tiêu, cột mốc và kế hoạch hành động.",["Phân tích yêu cầu và thiết kế case cho lập kế hoạch, nhắc nhở, tiến độ và đánh giá.","Kiểm tra quy tắc lập lịch, tối ưu kế hoạch, chuỗi ngày (streak) và luồng thông báo.","Rà soát đầu ra AI so với quy tắc mong đợi, phát hiện sai lệch ngày/trạng thái.","Đối chiếu dữ liệu API với kế hoạch hiển thị cho người dùng để tìm thông tin thiếu hoặc sai.","Dùng phân tích kiểm thử có AI hỗ trợ để tìm edge case, sau đó xác minh thủ công."]],
 ["Nền tảng quản lý sự kiện","Nền tảng quản lý sự kiện gồm đăng ký, check-in/out bằng QR, bình chọn và báo cáo.",["Xây dựng checklist và thực thi kiểm thử cho luồng đăng ký, QR và bình chọn.","Kiểm thử chức năng và tích hợp Web/API trên hành trình người tham dự.","Theo dõi lỗi trên Jira, xác minh bản sửa và hỗ trợ kiểm thử hồi quy.","Làm rõ tiêu chí chấp nhận và rủi ro phát hành chính với các nhóm liên quan."]]]};
@@ -412,6 +485,69 @@ function renderCase(){const c=CASE[lang];
   $("csLegend").innerHTML=c.legend.map((x,i)=>`<li><b>${i+1}</b>${esc(x)}</li>`).join("");
   $("csGrid").innerHTML=c.cards.map(([h,l])=>`<div class="cs-card"><h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
   $("dgB").textContent=T[lang].dgB;$("dgA").textContent=T[lang].dgA;}
+
+const CASE2={en:{meta:["Business-rule testing","Owner → Player payment flow","Time-based rule: 15 min","Result: rule only half applied"],
+flow:["Owner accepts","Payment info sent","15-min window","Time-out"],rows:["Expected","Actual"],notice:"Time-out notice",btn:"I’ve transferred",locked:"locked",enabled:"still clickable",
+cards:[["The business rule",["Owner accepts the booking → payment details are sent to the player.","The player has 15 minutes to transfer the money.","After 15 minutes: notify the player and lock the “I’ve transferred” button."]],
+["How I tested it",["Walked the full flow with an owner and a player account.","Let the 15-minute window run out instead of paying.","Checked every consequence the rule lists — the notice and the button state."]],
+["What broke",["The time-out notice reached the player, as expected.","The “I’ve transferred” button stayed enabled and could still be clicked.","Only half of the rule was applied, so the flow failed the rule."]],
+["Why it matters",["A player could still mark an expired booking as paid.","Owner and player would then see conflicting states for the same booking.","In payment flows, that turns into disputes and lost trust."]],
+["Lessons",["Test every consequence a rule names, not just the first visible one.","Time-based rules need explicit “after expiry” checks in regression: payment windows, holds, approvals."]]]},
+vi:{meta:["Kiểm thử quy tắc nghiệp vụ","Luồng thanh toán chủ sân → người chơi","Quy tắc theo thời gian: 15 phút","Kết quả: quy tắc chỉ áp dụng một nửa"],
+flow:["Chủ sân đồng ý","Gửi thông tin TT","Thời hạn 15 phút","Hết hạn"],rows:["Mong đợi","Thực tế"],notice:"Thông báo hết hạn",btn:"Đã chuyển tiền",locked:"bị khoá",enabled:"vẫn bấm được",
+cards:[["Quy tắc nghiệp vụ",["Chủ sân đồng ý lượt đặt → gửi thông tin thanh toán cho người chơi.","Người chơi có 15 phút để chuyển tiền.","Hết 15 phút: thông báo cho người chơi và khoá nút “Đã chuyển tiền”."]],
+["Cách mình test",["Đi hết luồng với một tài khoản chủ sân và một tài khoản người chơi.","Để hết 15 phút thay vì thanh toán.","Kiểm tra mọi hệ quả mà quy tắc nêu — cả thông báo lẫn trạng thái nút."]],
+["Lỗi xảy ra",["Thông báo hết hạn đến được người chơi, đúng như mong đợi.","Nút “Đã chuyển tiền” vẫn bật và vẫn bấm được.","Quy tắc chỉ được áp dụng một nửa, nên luồng không đạt."]],
+["Vì sao quan trọng",["Người chơi vẫn có thể đánh dấu đã trả tiền cho một lượt đặt đã hết hạn.","Chủ sân và người chơi sẽ thấy hai trạng thái mâu thuẫn cho cùng một lượt đặt.","Ở luồng thanh toán, điều đó dẫn tới tranh chấp và mất niềm tin."]],
+["Bài học",["Test mọi hệ quả mà quy tắc nêu ra, không chỉ cái dễ thấy nhất.","Quy tắc theo thời gian cần case “sau khi hết hạn” trong bộ hồi quy: thời hạn thanh toán, giữ chỗ, phê duyệt."]]]}};
+function flowSvg(c){const x=[70,230,390,550],e=esc;
+  return `<svg class="flow" viewBox="0 0 640 312" role="img" aria-label="${e(c.flow.join(' → '))}">
+  <line x1="70" y1="52" x2="550" y2="52" stroke="var(--line)" stroke-width="3"/>
+  <line x1="390" y1="52" x2="550" y2="52" stroke="var(--acc)" stroke-width="3" stroke-dasharray="6 5"/>
+  ${x.map((cx,i)=>`<circle cx="${cx}" cy="52" r="${i===3?11:8}" fill="${i===3?'var(--acc)':'var(--panel)'}" stroke="${i===3?'var(--acc)':'var(--ink)'}" stroke-width="2"/><text x="${cx}" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${e(c.flow[i])}</text>`).join('')}
+  <text x="470" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--acc)">15:00</text>
+  ${[0,1].map(r=>{const y=130+r*86,bad=r===1;return `
+    <text x="20" y="${y+30}" font-size="13" font-weight="700" fill="${bad?'var(--acc)':'var(--mut)'}">${e(c.rows[r])}</text>
+    <rect x="150" y="${y}" width="200" height="52" rx="6" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+    <text x="170" y="${y+31}" font-size="13" fill="var(--ink)">✓ ${e(c.notice)}</text>
+    <rect x="372" y="${y}" width="250" height="52" rx="6" fill="${bad?'var(--panel)':'var(--alt)'}" stroke="${bad?'var(--acc)':'var(--line)'}" stroke-width="2" ${bad?'':'stroke-dasharray="5 4"'}/>
+    <text x="392" y="${y+31}" font-size="13" font-weight="700" fill="${bad?'var(--ink)':'var(--mut)'}">${bad?'✗':'🔒'} ${e(c.btn)}</text>
+    <text x="608" y="${y+31}" text-anchor="end" font-size="12" fill="${bad?'var(--acc)':'var(--mut)'}">${e(bad?c.enabled:c.locked)}</text>`}).join('')}
+  </svg>`}
+function renderCase2(){const c=CASE2[lang];
+  $("cs2Meta").innerHTML=c.meta.map(x=>`<span>${esc(x)}</span>`).join("");
+  $("cs2Dg").innerHTML=flowSvg(c);
+  $("cs2Grid").innerHTML=c.cards.map(([h,l])=>`<div class="cs-card"><h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");}
+
+const HB={en:[["Trivial","Typo in the About heading","Heading reads “Abuot”.","Heading reads “About”."],
+["Minor","Download CV button is misaligned","Button is shifted down and tilted out of its row.","Button lines up with “Contact me”."],
+["Major","Negative product count","KPI says -1 products tested.","Count is never negative (4 products)."],
+["Major","End date is before start date","College period shows 07/2022 – 02/2021.","End date comes after the start date (02/2025)."],
+["Minor","Footer shows a year in the future","Footer reads © 2062.","Footer shows the current year, 2026."]],
+vi:[["Trivial","Sai chính tả ở tiêu đề Giới thiệu","Tiêu đề hiển thị “Giới thiêu”.","Tiêu đề hiển thị “Giới thiệu”."],
+["Minor","Nút Tải CV bị lệch","Nút bị lệch xuống và nghiêng khỏi hàng.","Nút thẳng hàng với nút “Liên hệ”."],
+["Major","Số sản phẩm bị âm","KPI ghi -1 sản phẩm đã kiểm thử.","Số lượng không bao giờ âm (4 sản phẩm)."],
+["Major","Ngày kết thúc trước ngày bắt đầu","Thời gian học cao đẳng ghi 07/2022 – 02/2021.","Ngày kết thúc sau ngày bắt đầu (02/2025)."],
+["Minor","Footer hiển thị năm ở tương lai","Footer ghi © 2062.","Footer hiển thị năm hiện tại, 2026."]]};
+const hunt={on:false,found:new Set(),last:0,revealed:false};
+function huntCard(n){if(!n)return"";const b=HB[lang][n-1],t=T[lang];
+  return `<span class="id">BUG-PF-0${n}<span class="sev">${esc(b[0])}</span></span><h4>${esc(b[1])}</h4><dl><dt>${esc(t.huntAct)}</dt><dd>${esc(b[2])}</dd><dt>${esc(t.huntExp)}</dt><dd>${esc(b[3])}</dd></dl>`}
+function renderHunt(){const t=T[lang],n=hunt.found.size;
+  $("hpCount").textContent=`${n}/5`;
+  $("hpBar").innerHTML=[1,2,3,4,5].map(i=>`<i class="${hunt.found.has(i)?'on':''}"></i>`).join("");
+  const done=n===5;
+  $("hpHelp").textContent=done?(hunt.revealed?t.huntRevealed:t.huntDone):t.huntHelp;
+  const c=$("hpCard");c.hidden=!hunt.last;c.innerHTML=huntCard(hunt.last)+(done?`<div class="hp-acts"><a class="btn" href="#contact" id="hpHire">${esc(t.huntHire)}</a></div>`:"");
+  $("hpReveal").hidden=done;
+  document.querySelectorAll("[data-bug]").forEach(el=>el.classList.toggle("found",hunt.found.has(+el.dataset.bug)));}
+function startHunt(){hunt.on=true;hunt.found.clear();hunt.last=0;hunt.revealed=false;root.classList.add("hunt");$("hpanel").hidden=false;renderHunt();$("hpClose").focus({preventScroll:true})}
+function endHunt(){hunt.on=false;root.classList.remove("hunt");$("hpanel").hidden=true;document.querySelectorAll("[data-bug].found").forEach(el=>el.classList.remove("found","miss"));$("huntGo").focus({preventScroll:true})}
+$("huntGo").addEventListener("click",startHunt);
+$("hpClose").addEventListener("click",endHunt);$("hpEnd").addEventListener("click",endHunt);
+$("hpReveal").addEventListener("click",()=>{hunt.revealed=true;for(let i=1;i<=5;i++)if(!hunt.found.has(i)){hunt.found.add(i);document.querySelector(`[data-bug="${i}"]`)?.classList.add("miss")}hunt.last=hunt.last||1;renderHunt()});
+document.addEventListener("click",e=>{if(!hunt.on)return;const el=e.target.closest("[data-bug]");if(!el)return;e.preventDefault();const n=+el.dataset.bug;hunt.found.add(n);hunt.last=n;renderHunt()},true);
+document.addEventListener("click",e=>{if(e.target.id==="hpHire")endHunt()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&hunt.on)endHunt()});
 function render(){
   const t=T[lang];root.lang=lang;
   document.querySelectorAll("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(v!=null)el.textContent=v});
@@ -419,7 +555,7 @@ function render(){
   $("techList").innerHTML=TECH[lang].map(([k,v])=>`<div class="grp"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
   $("projList").innerHTML=PROJ[lang].map(([n,d,b])=>`<article class="pj"><h3>${esc(n)}</h3><p>${esc(d)}</p><h4>${esc(t.contrib)}</h4><ul>${b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
-  syncTheme();renderDoc();renderCase();
+  syncTheme();renderDoc();renderCase();renderCase2();if(hunt.on)renderHunt();
 }
 function isDark(){const m=root.dataset.mode||root.dataset.theme;return m?m==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
 function syncTheme(){const b=$("themeBtn"),d=isDark(),l=d?T[lang].light:T[lang].dark;b.dataset.dark=d;b.setAttribute("aria-label",l);b.title=l}
