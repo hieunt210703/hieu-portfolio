@@ -84,7 +84,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 :root.hunt [data-bug]{cursor:crosshair}
 :root.hunt #cvBtn{transform:translate(6px,8px) rotate(-2.5deg)}
 :root.hunt [data-bug].found{outline:2px dashed var(--acc);outline-offset:4px;border-radius:4px}
-:root.hunt [data-bug].found.miss{outline-style:dotted;outline-color:var(--mut)}
+:root.hunt .kpis [data-bug].found{outline-offset:-7px;border-radius:0;background:color-mix(in srgb,var(--acc) 7%,var(--panel))}:root.hunt .sec-h [data-bug].found{outline-offset:2px}:root.hunt [data-bug].found.miss{outline-style:dotted;outline-color:var(--mut)}
 .squash{position:fixed;z-index:30;pointer-events:none;width:0;height:0}
 .squash .bugfx{position:absolute;left:0;top:0;font-size:30px;line-height:1;transform:translate(-50%,-50%);animation:sq .75s cubic-bezier(.3,1.4,.5,1) forwards}
 .squash .splat{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;border:3px solid var(--acc);transform:translate(-50%,-50%);animation:spl .6s ease-out forwards}
