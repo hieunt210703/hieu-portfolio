@@ -626,13 +626,14 @@ function renderHunt(){const t=T[lang],n=hunt.found.size;$("hpMiniN").textContent
   const done=n===5;
   $("hpHelp").textContent=done?(hunt.revealed?t.huntRevealed:t.huntDone):t.huntHelp;
   const c=$("hpCard");c.hidden=!hunt.last;c.innerHTML=huntCard(hunt.last)+(done?`<div class="hp-acts"><a class="btn" href="#contact" id="hpHire">${esc(t.huntHire)}</a></div>`:"");
-  $("hpReveal").hidden=done;
+  $("hpReveal").hidden=done;if(hunt.on)requestAnimationFrame(padHunt);
   document.querySelectorAll("[data-bug]").forEach(el=>el.classList.toggle("found",hunt.found.has(+el.dataset.bug)));}
-function startHunt(){$("hpanel").classList.remove("min");hunt.on=true;hunt.found.clear();hunt.last=0;hunt.revealed=false;root.classList.add("hunt");$("hpanel").hidden=false;renderHunt();$("hpClose").focus({preventScroll:true})}
-function endHunt(){$("hpanel").classList.remove("min");hunt.on=false;root.classList.remove("hunt");$("hpanel").hidden=true;document.querySelectorAll("[data-bug].found").forEach(el=>el.classList.remove("found","miss"));$("huntGo").focus({preventScroll:true})}
+function startHunt(){$("hpanel").classList.remove("min");hunt.on=true;setTimeout(padHunt);hunt.found.clear();hunt.last=0;hunt.revealed=false;root.classList.add("hunt");$("hpanel").hidden=false;renderHunt();$("hpClose").focus({preventScroll:true})}
+function endHunt(){$("hpanel").classList.remove("min");hunt.on=false;document.body.style.paddingBottom="";root.classList.remove("hunt");$("hpanel").hidden=true;document.querySelectorAll("[data-bug].found").forEach(el=>el.classList.remove("found","miss"));$("huntGo").focus({preventScroll:true})}
 $("huntGo").addEventListener("click",startHunt);
 $("hpClose").addEventListener("click",endHunt);$("hpEnd").addEventListener("click",endHunt);
 $("hpReveal").addEventListener("click",()=>{hunt.revealed=true;for(let i=1;i<=5;i++)if(!hunt.found.has(i)){hunt.found.add(i);document.querySelector(`[data-bug="${i}"]`)?.classList.add("miss")}hunt.last=hunt.last||1;renderHunt()});
+function padHunt(){const P=$("hpanel");document.body.style.paddingBottom=hunt.on&&!P.hidden?Math.max(P.offsetHeight+32,P.classList.contains("min")?Math.round(innerHeight*.45):0)+"px":""}
 const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 function squash(x,y){if(calm())return;const w=document.createElement("div");w.className="squash";w.style.left=x+"px";w.style.top=y+"px";w.innerHTML='<i class="splat"></i><span class="bugfx">🐞</span><b class="pts">+1</b>';document.body.appendChild(w);setTimeout(()=>w.remove(),1100)}
 function confetti(){if(calm())return;const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);const x=c.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2);
@@ -647,11 +648,11 @@ document.addEventListener("click",e=>{if(!hunt.on)return;const el=e.target.close
     if(hunt.found.size===5&&!hunt.revealed)setTimeout(confetti,250)}},true);
 document.addEventListener("click",e=>{if(e.target.id==="hpHire")endHunt()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&hunt.on)endHunt()});
-document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(!g||!hunt.on)return;const n=+g.dataset.goto,el=document.querySelector(`[data-bug="${n}"]`);hunt.last=n;renderHunt();if(el){const P=$("hpanel");P.classList.add("min");const top=(document.querySelector(".top")||{}).offsetHeight||64;
+document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(!g||!hunt.on)return;const n=+g.dataset.goto,el=document.querySelector(`[data-bug="${n}"]`);hunt.last=n;renderHunt();if(el){const P=$("hpanel");P.classList.add("min");padHunt();const top=(document.querySelector(".top")||{}).offsetHeight||64;
     requestAnimationFrame(()=>{const pr=P.getBoundingClientRect(),r=el.getBoundingClientRect(),free=pr.top-top,mid=top+free/2;
       window.scrollTo({top:Math.max(0,scrollY+r.top+r.height/2-mid),behavior:calm()?"auto":"smooth"})});
     el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}});
-$("hpMini").addEventListener("click",()=>{$("hpanel").classList.remove("min");$("hpMini").setAttribute("aria-expanded","true");const c=document.querySelector('#hpList [aria-current=true]');(c||$("hpClose")).focus({preventScroll:true})});
+$("hpMini").addEventListener("click",()=>{$("hpanel").classList.remove("min");padHunt();$("hpMini").setAttribute("aria-expanded","true");const c=document.querySelector('#hpList [aria-current=true]');(c||$("hpClose")).focus({preventScroll:true})});
 
 const AUTO={en:{list:["Page Object Model with a single WebActions layer and explicit waits.","Allure reports with steps, plus screenshot, URL and page source on failure (passwords masked).","Selenium Grid on Docker for cross-browser runs.","CI on GitHub Actions: smoke on every PR, nightly cross-browser regression, manual runs.","Test Runner UI: a local dashboard to pick suite, site and browser, watch live logs and add new sites.","Data-driven tests from JSON and Excel; UI and API tests (Restful Booker)."],
 gen:[["GEN-01","Page loads"],["GEN-02","Load time"],["GEN-03","Broken links"],["GEN-04","Broken images"],["GEN-05","Console errors"],["GEN-06","SEO basics"],["GEN-07","Responsive"],["GEN-08","Accessibility"],["GEN-09","Security headers"],["GEN-10","Favicon · real 404"]]},
