@@ -85,6 +85,14 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 :root.hunt #cvBtn{transform:translate(6px,8px) rotate(-2.5deg)}
 :root.hunt [data-bug].found{outline:2px dashed var(--acc);outline-offset:4px;border-radius:4px}
 :root.hunt .kpis [data-bug].found{outline-offset:-7px;border-radius:0;background:color-mix(in srgb,var(--acc) 7%,var(--panel))}:root.hunt .sec-h [data-bug].found{outline-offset:2px}:root.hunt [data-bug].found.miss{outline-style:dotted;outline-color:var(--mut)}
+.hpanel{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}
+.hlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px;max-height:170px;overflow-y:auto}
+.hlist button{width:100%;display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 8px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+.hlist button span:nth-child(2){flex:1}.hlist button svg{color:var(--mut);flex:none}
+.hlist button:hover,.hlist button[aria-current=true]{background:var(--alt)}.hlist button[aria-current=true] svg{color:var(--acc)}
+.hlist .hid{font-size:11px;font-weight:800;color:var(--acc);min-width:18px}
+:root.hunt [data-bug].flash{animation:flash 1.2s ease-out 2}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 transparent}40%{box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 30%,transparent)}}
 .squash{position:fixed;z-index:30;pointer-events:none;width:0;height:0}
 .squash .bugfx{position:absolute;left:0;top:0;font-size:30px;line-height:1;transform:translate(-50%,-50%);animation:sq .75s cubic-bezier(.3,1.4,.5,1) forwards}
 .squash .splat{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;border:3px solid var(--acc);transform:translate(-50%,-50%);animation:spl .6s ease-out forwards}
@@ -422,6 +430,7 @@ textarea{min-height:150px;resize:vertical}
   <div class="hp-top"><div><span class="note" id="hpTitle" data-i="huntTitle">Bug hunt</span><br><b id="hpCount">0/5</b> <span data-i="huntFound">bugs found</span></div><button type="button" class="hp-x" id="hpClose" aria-label="End bug hunt">×</button></div>
   <div class="hp-bar" id="hpBar"></div>
   <p class="note" id="hpHelp" data-i="huntHelp">Click anything on the page that looks wrong.</p>
+  <ol class="hlist" id="hpList" hidden></ol>
   <div class="hcard" id="hpCard" hidden></div>
   <div class="hp-acts"><button type="button" class="btn ghost" id="hpReveal" data-i="huntReveal">Reveal all</button><button type="button" class="btn" id="hpEnd" data-i="huntEnd">Fix the page</button></div>
 </div>
@@ -602,7 +611,7 @@ vi:[["Trivial","Sai chính tả ở tiêu đề Giới thiệu","Tiêu đề hi�
 const hunt={on:false,found:new Set(),last:0,revealed:false};
 function huntCard(n){if(!n)return"";const b=HB[lang][n-1],t=T[lang];
   return `<span class="id">BUG-PF-0${n}<span class="sev">${esc(b[0])}</span></span><h4>${esc(b[1])}</h4><dl><dt>${esc(t.huntAct)}</dt><dd>${esc(b[2])}</dd><dt>${esc(t.huntExp)}</dt><dd>${esc(b[3])}</dd></dl>`}
-function renderHunt(){const t=T[lang],n=hunt.found.size;
+function renderHunt(){const t=T[lang],n=hunt.found.size;const L=$("hpList");L.hidden=!n;L.innerHTML=[1,2,3,4,5].filter(i=>hunt.found.has(i)).map(i=>`<li><button type="button" data-goto="${i}" aria-current="${i===hunt.last}"><span class="hid">0${i}</span><span>${esc(HB[lang][i-1][1])}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></li>`).join("");
   $("hpCount").textContent=`${n}/5`;
   $("hpBar").innerHTML=[1,2,3,4,5].map(i=>`<i class="${hunt.found.has(i)?'on':''}"></i>`).join("");
   const done=n===5;
@@ -629,6 +638,7 @@ document.addEventListener("click",e=>{if(!hunt.on)return;const el=e.target.close
     if(hunt.found.size===5&&!hunt.revealed)setTimeout(confetti,250)}},true);
 document.addEventListener("click",e=>{if(e.target.id==="hpHire")endHunt()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&hunt.on)endHunt()});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(!g||!hunt.on)return;const n=+g.dataset.goto,el=document.querySelector(`[data-bug="${n}"]`);hunt.last=n;renderHunt();if(el){el.scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}});
 
 const AUTO={en:{list:["Page Object Model with a single WebActions layer and explicit waits.","Allure reports with steps, plus screenshot, URL and page source on failure (passwords masked).","Selenium Grid on Docker for cross-browser runs.","CI on GitHub Actions: smoke on every PR, nightly cross-browser regression, manual runs.","Test Runner UI: a local dashboard to pick suite, site and browser, watch live logs and add new sites.","Data-driven tests from JSON and Excel; UI and API tests (Restful Booker)."],
 gen:[["GEN-01","Page loads"],["GEN-02","Load time"],["GEN-03","Broken links"],["GEN-04","Broken images"],["GEN-05","Console errors"],["GEN-06","SEO basics"],["GEN-07","Responsive"],["GEN-08","Accessibility"],["GEN-09","Security headers"],["GEN-10","Favicon · real 404"]]},
